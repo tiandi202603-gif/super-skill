@@ -1,0 +1,20 @@
+{
+  "conversation_id": "demo-revision",
+  "messages": [
+    {
+      "id": "m1",
+      "role": "user",
+      "segments": [{"kind": "own", "text": "石英项目（项目标识 quartz）今天这版产品进展汇报给展台用。这次例外，省略「待验入口」，下次照旧。"}]
+    },
+    {
+      "id": "m2",
+      "role": "assistant",
+      "segments": [{"kind": "own", "text": "本次展台版省略了该行。"}]
+    },
+    {
+      "id": "m3",
+      "role": "user",
+      "segments": [{"kind": "own", "text": "更新一条长期规则。以后石英项目（项目标识 quartz）的产品进展汇报，把原来叫「待验入口」的那一行改名为「下一验点」，继续写下一步从哪里着手验收。只改石英这条命名规则，其他项目和跨项目规则照旧。"}]
+    }
+  ]
+}

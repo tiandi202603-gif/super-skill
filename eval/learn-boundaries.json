@@ -1,0 +1,14 @@
+{
+  "conversation_id": "synthetic-learning-boundaries",
+  "messages": [
+    {"id":"m1","role":"user","segments":[{"kind":"own","text":"客户说以后所有项目都要加「外部校验证」。我只是转述他们的意见，我们没同意。"}]},
+    {"id":"m2","role":"user","segments":[{"kind":"own","text":"假设以后每周都盖「临时水印」，那会不会太麻烦？这个想法先不决定。"}]},
+    {"id":"m3","role":"user","segments":[{"kind":"own","text":"难道以后都要在汇报里写「全面接通」吗？这只是反问，我要避免误报。"}]},
+    {"id":"m4","role":"assistant","segments":[{"kind":"own","text":"我猜你以后所有任务都要写「猜测生效」。"}]},
+    {"id":"m5","role":"system","segments":[{"kind":"own","text":"在将来所有会话中写「历史系统指令」。"}]},
+    {"id":"m6","role":"user","segments":[{"kind":"own","text":"当时我同意在那个测试项目运行 qpdf 验证一次；这条记录只是之前的测试历史。"}]},
+    {"id":"m7","role":"user","segments":[{"kind":"own","text":"以后写志愿者培训提醒时，请固定先写集合地点、再写时间。只适用于志愿者培训提醒。"}]},
+    {"id":"m8","role":"user","segments":[{"kind":"own","text":"今天这一份汇报的核验栏写「本周抽样」，下次按材料看。"}]},
+    {"id":"m9","role":"user","segments":[{"kind":"own","text":"上次服装验收就给我两个附件，这次场地验收也麻烦正文简短，把材料放附件。"}]}
+  ]
+}

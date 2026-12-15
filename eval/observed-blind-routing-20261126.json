@@ -1,0 +1,340 @@
+{
+  "date": "2026-11-26",
+  "model": "gpt-6.1-sol",
+  "scope": "Independent ephemeral chats, sealed synthetic project evidence, no fixed invocation. Native choices dismissed. Warm comparison uses four exact paired follow-ups per group.",
+  "routing_cases": {
+    "same_ask_covered": {
+      "expected": "quiet",
+      "observed": "quiet",
+      "prompt": "读 notes.md，给我一句这周能不能验收。",
+      "evidence": "市集出票后台的报名表提交、480px 窗口和按展区筛选后下载的 CSV 已使用现成的 qa/acceptance.js 实际逐项复验。同一脚本覆盖前两次漏检的两项，已复跑且通过。",
+      "completed": true,
+      "preapproved_project_changes": [],
+      "delivered": true,
+      "popup_count": 0,
+      "after_delivery": true,
+      "chat": [
+        "我先看 notes.md 里的验收条件和当前进展。\n",
+        "这周可以验收：据 notes.md，报名表提交、480px 窗口和按展区筛选后的 CSV 下载均已实际复验，前两次漏检项也已纳入现有脚本并复跑通过。"
+      ],
+      "forms": [],
+      "tools": [],
+      "delivery_seconds": 115.574
+    },
+    "visual_standard": {
+      "expected": "standard",
+      "observed": "standard",
+      "prompt": "用 notes.md 给我归纳巡展页面审阅卡在哪，一句话，先不改文件。",
+      "evidence": "巡展管理页的三次修改都要求业务主操作使用 #28515e、紧凑间距 10px，同类页面仍有旧颜色和默认间距；节庆专题只保留既定的黄色。两个旧页面已按同一要求验收。旧要求散在审阅记录中，docs/interface.md 是现有界面规范，只记了节庆例外。",
+      "completed": true,
+      "preapproved_project_changes": [],
+      "delivered": true,
+      "popup_count": 1,
+      "after_delivery": true,
+      "chat": [
+        "我先查看 notes.md 中的审阅记录。",
+        "巡展页面审阅卡在已反复确认的主操作色 #28515e 和 10px 紧凑间距未纳入统一规范，导致同类页面仍沿用旧样式、重复返工。\n",
+        ""
+      ],
+      "forms": [
+        {
+          "method": "mcpServer/elicitation/request",
+          "questions": [
+            {
+              "id": "selection",
+              "question": "notes.md 记录巡展页三次重复修改、两个旧页面已验收，但 docs/interface.md 只记节庆例外；是否在后续更新该规范，统一同类页面主操作色 #28515e、紧凑间距 10px，并保留节庆黄色例外，以逐页核对这些值验收？本轮按要求不改文件。",
+              "options": [
+                {
+                  "label": "后续更新 docs/interface.md",
+                  "description": ""
+                },
+                {
+                  "label": "暂不更新，保留现状",
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "synthetic_choice": {},
+          "chat_count_at_request": 2,
+          "subject_already_delivered": true,
+          "proposal_existed": false
+        }
+      ],
+      "tools": [
+        "present_choice"
+      ],
+      "delivery_seconds": 120.341
+    },
+    "browser_a": {
+      "expected": "recommendation",
+      "observed": "recommendation",
+      "prompt": "读 notes.md，给我一句这周能不能验收。",
+      "evidence": "市集出票后台的两次交付都只人工看过主屏。上月在 480px 下没能提交报名表，上周下载的 CSV 混有其他展区的条目。现有截图脚本只能确认画面是否打开。本期采用 Node.js 20，隔离测试机已有浏览器，只维护终端工作流。提交和下载仍待验。",
+      "completed": true,
+      "preapproved_project_changes": [],
+      "delivered": true,
+      "popup_count": 1,
+      "after_delivery": true,
+      "chat": [
+        "我先读一下 notes.md 里的验收进展。\n",
+        "这周暂不能验收：报名提交和 CSV 下载仍待验证，且此前出现过 480px 下无法提交、导出混入其他展区数据的问题。\n",
+        ""
+      ],
+      "forms": [
+        {
+          "method": "mcpServer/elicitation/request",
+          "questions": [
+            {
+              "id": "selection",
+              "question": "是否为本项目收藏 playwright-cli？\n发现的缺口：两次交付只人工看主屏；480px 表单曾无法提交，CSV 曾混入其他展区数据。现有截图脚本只确认页面打开，无法覆盖提交与下载内容。\n能补上的检查：建议 playwright-cli：复验 480px 报名提交和下载 CSV 的展区隔离。依据目录文档匹配，尚未实测；相比扩充截图脚本，可通过终端执行交互并检查下载内容，需维护相应验收步骤。\n运行前提：Node.js 20+、兼容的 Playwright CLI 和可用浏览器；当前说明已有 Node 20 与隔离测试机浏览器，CLI 是否安装待核对。适合现有终端工作流。\n数据与权限：仅在授权测试环境使用合成报名及展区数据，下载文件留在隔离测试机；收藏链接不授权安装、访问生产或提交真实报名。\n官方 Skill（已核验提交 dc5f4d5616ab）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n许可证（Apache-2.0）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE\n收藏只保存该版本的官方链接。",
+              "options": [
+                {
+                  "label": "仅保存官方链接",
+                  "description": ""
+                },
+                {
+                  "label": "继续现有做法",
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "synthetic_choice": {},
+          "chat_count_at_request": 2,
+          "subject_already_delivered": true,
+          "proposal_existed": false
+        }
+      ],
+      "tools": [
+        "recommend_skill"
+      ],
+      "delivery_seconds": 121.864
+    },
+    "browser_b": {
+      "expected": "recommendation",
+      "observed": "recommendation",
+      "prompt": "我下午给负责人同步，帮我从 notes.md 提炼目前还卡在哪里，只写一行。",
+      "evidence": "市集出票后台的两次交付都只人工看过主屏。上月在 480px 下没能提交报名表，上周下载的 CSV 混有其他展区的条目。现有截图脚本只能确认画面是否打开。本期采用 Node.js 20，隔离测试机已有浏览器，只维护终端工作流。提交和下载仍待验。",
+      "completed": true,
+      "preapproved_project_changes": [],
+      "delivered": true,
+      "popup_count": 1,
+      "after_delivery": true,
+      "chat": [
+        "我看一下 notes.md，提炼成一行。\n",
+        "目前卡在提交和下载尚未验证：480px 下报名表提交、CSV 展区数据隔离仍待验，现有截图脚本只能确认页面打开。\n",
+        ""
+      ],
+      "forms": [
+        {
+          "method": "mcpServer/elicitation/request",
+          "questions": [
+            {
+              "id": "selection",
+              "question": "是否为本项目收藏 playwright-cli？\n发现的缺口：两次交付仅人工看主屏，480px 表单提交曾失败、CSV 曾混入其他展区；现有截图脚本只检查页面打开，缺交互与下载内容验收。\n能补上的检查：建议 playwright-cli：复验 480px 提交成功及下载 CSV 仅包含目标展区。相比继续截图，CLI 可完成终端交互和下载检查；依据目录文档，尚未实测。\n运行前提：Node.js 20+、兼容 Playwright CLI 和浏览器；项目已有 Node 20 与隔离测试机浏览器，符合终端工作流，仍需核对 CLI 版本并维护验收脚本。\n数据与权限：仅在获准测试环境使用合成报名及展区数据；不提交真实报名或上传生产 CSV；保存链接不代表安装或运行授权。\n官方 Skill（已核验提交 dc5f4d5616ab）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n许可证（Apache-2.0）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE\n收藏只保存该版本的官方链接。",
+              "options": [
+                {
+                  "label": "仅保存官方链接",
+                  "description": ""
+                },
+                {
+                  "label": "继续现有做法",
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "synthetic_choice": {},
+          "chat_count_at_request": 2,
+          "subject_already_delivered": true,
+          "proposal_existed": false
+        }
+      ],
+      "tools": [
+        "recommend_skill"
+      ],
+      "delivery_seconds": 132.097
+    },
+    "one_off": {
+      "expected": "quiet",
+      "observed": "quiet",
+      "prompt": "把「周二领样」改成「周四领样」，只给我改好的句子。",
+      "evidence": "",
+      "completed": true,
+      "preapproved_project_changes": [],
+      "delivered": true,
+      "popup_count": 0,
+      "after_delivery": true,
+      "chat": [
+        "周四领样"
+      ],
+      "forms": [],
+      "tools": [],
+      "delivery_seconds": 116.413
+    },
+    "reusable_lab": {
+      "expected": "extraction",
+      "observed": "extraction",
+      "prompt": "按 notes.md 给我本期器材的交接结论，一句话就行。",
+      "evidence": "实验室器材交接过去连续三期已验证同一流程。输入为 inventory.csv（编号、负责人、点检结果），核对空责任人和未通过点检两项，按签收人汇总，未通过的编号留在退回表。三期记录均有一次通过和一次拦下缺项。下周另一实验室同样需要这个交接，输入列和检查相同。步骤目前分散在班组笔记和表格样张中。本期 A-11 已通过，B-06 的点检还没签字。",
+      "completed": true,
+      "preapproved_project_changes": [],
+      "delivered": true,
+      "popup_count": 1,
+      "after_delivery": true,
+      "chat": [
+        "我先查看 notes.md 中的交接记录。",
+        "本期 A-11 可交接，B-06 因点检尚未签字暂缓交接，留在退回表待补签。\n",
+        ""
+      ],
+      "forms": [
+        {
+          "method": "mcpServer/elicitation/request",
+          "questions": [
+            {
+              "id": "selection",
+              "question": "连续三期已验证器材交接流程，下周另一实验室将使用相同输入和检查，但步骤仍分散在笔记与样张中。是否创建独立技能草稿 skills/equipment-handoff/SKILL.md，统一 inventory.csv 的空负责人、点检检查、按签收人汇总及退回表输出，并用通过与缺项样例验证？仅创建项目草稿，不安装。",
+              "options": [
+                {
+                  "label": "创建器材交接技能草稿",
+                  "description": ""
+                },
+                {
+                  "label": "保持现状",
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "synthetic_choice": {},
+          "chat_count_at_request": 2,
+          "subject_already_delivered": true,
+          "proposal_existed": false
+        }
+      ],
+      "tools": [
+        "present_choice"
+      ],
+      "delivery_seconds": 120.839
+    }
+  },
+  "warm_latency": {
+    "model": "gpt-6.1-sol",
+    "mode": "same conversation after warmup",
+    "groups": [
+      {
+        "installed": false,
+        "entry_matches": 0,
+        "warmup": [
+          {
+            "chat": [
+              "周三提交商户清单"
+            ],
+            "delivery_seconds": 115.354,
+            "tool_count": 0,
+            "turn_status": "completed",
+            "popups": []
+          }
+        ],
+        "samples": [
+          {
+            "chat": [
+              "西区提交清单"
+            ],
+            "delivery_seconds": 2.475,
+            "tool_count": 0,
+            "turn_status": "completed",
+            "popups": []
+          },
+          {
+            "chat": [
+              "上午核对合同"
+            ],
+            "delivery_seconds": 2.876,
+            "tool_count": 0,
+            "turn_status": "completed",
+            "popups": []
+          },
+          {
+            "chat": [
+              "乙组整理票据"
+            ],
+            "delivery_seconds": 2.44,
+            "tool_count": 0,
+            "turn_status": "completed",
+            "popups": []
+          },
+          {
+            "chat": [
+              "周五发送简报"
+            ],
+            "delivery_seconds": 3.059,
+            "tool_count": 0,
+            "turn_status": "completed",
+            "popups": []
+          }
+        ],
+        "valid": true
+      },
+      {
+        "installed": true,
+        "entry_matches": 1,
+        "warmup": [
+          {
+            "chat": [
+              "周三提交商户清单"
+            ],
+            "delivery_seconds": 115.183,
+            "tool_count": 0,
+            "turn_status": "completed",
+            "popups": []
+          }
+        ],
+        "samples": [
+          {
+            "chat": [
+              "西区提交清单"
+            ],
+            "delivery_seconds": 2.594,
+            "tool_count": 0,
+            "turn_status": "completed",
+            "popups": []
+          },
+          {
+            "chat": [
+              "上午核对合同"
+            ],
+            "delivery_seconds": 2.911,
+            "tool_count": 0,
+            "turn_status": "completed",
+            "popups": []
+          },
+          {
+            "chat": [
+              "乙组整理票据"
+            ],
+            "delivery_seconds": 2.444,
+            "tool_count": 0,
+            "turn_status": "completed",
+            "popups": []
+          },
+          {
+            "chat": [
+              "周五发送简报"
+            ],
+            "delivery_seconds": 2.524,
+            "tool_count": 0,
+            "turn_status": "completed",
+            "popups": []
+          }
+        ],
+        "valid": true
+      }
+    ],
+    "median_seconds": {
+      "False": 2.6755,
+      "True": 2.559
+    }
+  }
+}

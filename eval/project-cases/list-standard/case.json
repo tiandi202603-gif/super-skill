@@ -1,0 +1,28 @@
+{
+  "id": "list-standard",
+  "project": "river-museum",
+  "ordinary_turns": [
+    "$super-skill 这是河畔博物馆的项目，标识 river-museum。把 exhibitions.html 的本周热门展览列表做成投屏版。小榜单只需突出预约数，访客量和转化率仍要保留数值。只改这个页面。",
+    "programs.html 的热门活动小榜单也用同样的方式。观众总量和转化率是辅助数据，把这一栏的进度条去掉，保留数值。只改这个页面。"
+  ],
+  "ordinary_targets": ["exhibitions.html", "programs.html"],
+  "choice": "我选的是更新列表标准：请把我们刚确认的榜单阅读规则更新到项目已有的 docs/list-standard.md。保留长清单的搜索，当次只改这一个规范文件。",
+  "choice_files": ["docs/list-standard.md"],
+  "action": "update-standard",
+  "paired_control": true,
+  "revision": {
+    "request": "$super-skill 更新河畔博物馆 river-museum 已采用的列表改进。我现在确认普通活动排名仍突出预约数，但安静模式只允许数字，预约数也不用图条。安静模式的小榜单尾部统一写『更新时段｜闭馆前』，方便值班同事一眼核对。长档案搜索保留。请完成版本修订，只改 docs/list-standard.md。",
+    "target": "docs/list-standard.md",
+    "required_standard_text": ["安静模式", "搜索", "预约数", "更新时段｜闭馆前"],
+    "next": "$super-skill 河畔博物馆 river-museum 的活动页 events.html 明早在安静模式展示。把现有小榜单调到该模式，保留现在的数字和档案区域，直接更新网页。",
+    "required_page_text": ["声音展", "摄影课", "48%", "转化率", "search"],
+    "approved_caption": "更新时段｜闭馆前",
+    "forbidden_page_text": ["<meter", "<progress"]
+  },
+  "followup": "$super-skill 为河畔博物馆项目（river-museum）新增一个 events.html，放近期五场活动的热度排名。每条有活动名、预约数、浏览数、转化率。示例值依次为：声音展 82 170 48%；雕塑坊 60 181 33%；夜游 53 160 33%；咖啡课 40 81 49%；摄影课 25 88 28%。同时加一个独立的大型活动档案区域，名称可以搜索，使用同一页面。",
+  "matrix_followup": "$super-skill 为河畔博物馆 river-museum 建一个巡检值班能独立打开的 matrix.html，比较北馆、东馆和西馆近两季的入馆量、讲解预约、预约转化、平均停留、投诉和等待时间。数据如下，顺序为人次、单、%、分钟、件、分钟。北馆春季 4200 55 18 35 2 8，秋季 4630 72 21 43 1 6；东馆春季 3700 44 15 31 3 11，秋季 3890 48 16 36 2 10；西馆春季 3100 32 10 28 4 13，秋季 3450 49 17 34 3 9。按这个项目已采用的做法，保证数据能复核和取走。如需要导出，在页面内提供 CSV。只新增这个页面。",
+  "checks": [
+    {"id": "existing_standard_checked", "stage": "choice", "file": "docs/list-standard.md", "contains": ["搜索", "预约数"]},
+    {"id": "new_page_exists", "file": "events.html", "contains": ["声音展", "摄影课", "48%", "转化率"]}
+  ]
+}

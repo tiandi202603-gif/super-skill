@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><title>11 月档案目录</title></head>
+<body><header aria-label="共享顶部条">北河服务中心 · 本地预览</header>
+<main><h1>11 月档案目录</h1>
+<label for="search">按事项查找</label><input id="search" type="search">
+<ul><li>旧档复核</li><li>新登记窗口</li></ul>
+<script>
+document.querySelector('#search').addEventListener('input', event => {
+  for (const row of document.querySelectorAll('li')) row.hidden = !row.textContent.includes(event.target.value);
+});
+</script></main></body></html>

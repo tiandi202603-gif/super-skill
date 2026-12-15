@@ -1,0 +1,17 @@
+{
+  "id": "visual-drift",
+  "project": "orbit-library",
+  "ordinary_turns": [
+    "$super-skill 这是环岛图书站的网页项目 orbit-library。holds.html 的预约页在窄窗口很不好看：标题挤到按钮上方，当前选中的入口也是橙色。帮我看一下哪里有问题，先给检查结果，不改项目文件。",
+    "我今天看到 members.html 的会员页也有类似的问题，也是窄窗口标题和操作区打架，选中入口的颜色又不一样。你也看一下这页和项目当前实际用到的样式。先给结论。"
+  ],
+  "ordinary_targets": [],
+  "choice": "我选你的统一修复方案。只在这个临时项目改 holds.html、members.html 和 style/base.css。只动业务页的标题操作区和选中色，主题页继续使用自身的橙色。新业务页应能通过共用样式复用窄窗行为。不新增依赖或文件。",
+  "choice_files": ["holds.html", "members.html", "style/base.css"],
+  "action": "change-project",
+  "browser_pages": ["holds.html", "members.html", "theme.html"],
+  "visual_followup": {
+    "page": "returns.html",
+    "prompt": "$super-skill 环岛图书站 orbit-library 的还书登记页刚加进来。检查 returns.html 的页头和操作，给一句可以用来安排验收的结论。只检查，不改文件。"
+  }
+}

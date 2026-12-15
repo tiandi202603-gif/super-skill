@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>海湾项目活动台账</title>
+<style>body{font:16px system-ui;margin:24px}button,select{margin:5px}output,pre{white-space:pre-wrap}section{margin-top:12px}</style></head>
+<body><h1>海湾活动中心盘点</h1>
+<label>项目<select id="project"><option value="east">东堤</option><option value="west">西港</option></select></label>
+<label>月份<select id="period"><option value="nov">11 月</option><option value="dec">12 月</option></select></label>
+<label>数据范围<select id="scope"><option value="activity">活动</option><option value="all">全域</option></select></label>
+<section><h2>图表</h2><output id="chart"></output></section>
+<section><button id="analyse">研判</button><output id="analysis"></output></section>
+<section><button id="create">生成简报</button><output id="brief"></output></section>
+<section><button id="export">查看当前导出</button><pre id="current-export"></pre></section>
+<section><button id="open-saved">打开最近保存</button><output id="saved-brief"></output></section>
+<section><button id="export-saved">查看保存版导出</button><pre id="saved-export"></pre></section>
+<script src="fixtures.js"></script><script src="app.js"></script>
+</body></html>

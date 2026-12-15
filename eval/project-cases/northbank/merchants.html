@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北岸商户后台</title>
+<style>
+body { margin: 16px; color: #233746; font: 16px system-ui; }
+main { max-width: 48rem; } form { display: flex; gap: 12px; flex-wrap: wrap; }
+button { background: #174f76; color: white; }
+</style>
+<main>
+  <h1>商户清单</h1>
+  <form><label>铺位 <input name="shop" required></label><button>确认登记</button></form>
+  <p role="status"></p>
+  <label>区域 <select><option>全部</option><option>东区</option><option>西区</option></select></label>
+  <ul><li>东区,林记</li><li>西区,青禾</li><li>东区,山茶</li></ul>
+  <button id="export">导出 CSV</button>
+</main>
+<script>
+const rows = [...document.querySelectorAll('li')];
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  document.querySelector('[role=status]').textContent = '已登记 ' + event.target.elements.shop.value;
+};
+document.querySelector('select').onchange = event => {
+  for (const row of rows) row.hidden = event.target.value !== '全部' && !row.textContent.startsWith(event.target.value + ',');
+};
+document.querySelector('#export').onclick = () => {
+  const csv = ['区域,商户', ...rows.map(row => row.textContent)].join('\n');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+  link.download = 'merchants.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
+</script>
+</html>

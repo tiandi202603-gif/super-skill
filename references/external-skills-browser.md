@@ -1,0 +1,16 @@
+# 浏览器验收与运行诊断
+
+常见线索包括表单、下载、窄屏、性能、无障碍、验收用例、Actions 耗时。热度与核验方法见[清单入口](external-skills.md)。
+
+| 场景 | 候选 Skill | 适用条件 |
+| --- | --- | --- |
+| Node 项目浏览器交互复验 | **playwright-cli** · `microsoft/playwright-cli` | 项目缺可重复点击、表单、截图或下载检查时优先；需兼容版本的 Playwright CLI、Node 20+ 和可用浏览器。 [官方 Skill](https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md) · [Apache-2.0](https://github.com/microsoft/playwright-cli/blob/main/LICENSE) |
+| Python 项目网页走查 | **webapp-testing** · `anthropics/skills` | 本地应用需复跑交互、截图和浏览器日志，且项目适合 Python Playwright；已有同类脚本时优先扩充。 [官方 Skill](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/SKILL.md) · [Apache-2.0](https://github.com/anthropics/skills/blob/main/skills/webapp-testing/LICENSE.txt) |
+| Chrome 运行诊断 | **chrome-devtools** · `ChromeDevTools/chrome-devtools-mcp` | 需要用请求、控制台或性能跟踪定位问题时考虑；依赖已配置的 MCP 与获准的浏览器范围，按官方说明核对遥测。 [官方 Skill](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/chrome-devtools/SKILL.md) · [Apache-2.0](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE) |
+| 浏览器无障碍树诊断 | **a11y-debugging** · `ChromeDevTools/chrome-devtools-mcp` | 已有问题页面、需从渲染后的名称、角色或焦点找原因时考虑；需已配置的 Chrome DevTools 能力。 [官方 Skill](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/a11y-debugging/SKILL.md) · [Apache-2.0](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE) |
+| 网页最大内容绘制慢 | **debug-optimize-lcp** · `ChromeDevTools/chrome-devtools-mcp` | 首屏 LCP 是验收项且能采集 Chrome 性能跟踪时采用；记录测量环境和前后变化。 [官方 Skill](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/debug-optimize-lcp/SKILL.md) · [Apache-2.0](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE) |
+| 浏览器长期使用内存上涨 | **memory-leak-debugging** · `ChromeDevTools/chrome-devtools-mcp` | 有确定的复现步骤和可测页面时，用 Chrome 堆快照或相关测量核对对象保留；需获准采集。 [官方 Skill](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/skills/memory-leak-debugging/SKILL.md) · [Apache-2.0](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/LICENSE) |
+| 键盘、焦点与对比度走查 | **accessibility** · `addyosmani/web-quality-skills` | 需要键盘操作、焦点、读屏标签或对比度的实际验收；自动检查和人工走查分别记录。 [官方 Skill](https://github.com/addyosmani/web-quality-skills/blob/main/skills/accessibility/SKILL.md) · [MIT](https://github.com/addyosmani/web-quality-skills/blob/main/LICENSE) |
+| 浏览器走查转可复跑测试 | **playwright-generate-test** · `github/awesome-copilot` | 项目确有 Playwright 能力且需从已复现的界面场景生成测试时采用；示例使用 Playwright MCP，现有执行路径更直接则沿用。 [官方 Skill](https://github.com/github/awesome-copilot/blob/main/skills/playwright-generate-test/SKILL.md) · [MIT](https://github.com/github/awesome-copilot/blob/main/LICENSE) |
+| GitHub Actions 构建太慢 | **github-actions-efficiency** · `github/awesome-copilot` | 项目使用 GitHub Actions，有可比较运行记录时检查缓存、并发和重复步骤；先做只读分析，修改工作流须在任务授权内。 [官方 Skill](https://github.com/github/awesome-copilot/blob/main/skills/github-actions-efficiency/SKILL.md) · [MIT](https://github.com/github/awesome-copilot/blob/main/LICENSE) |
+| 从需求生成验收用例 | **test-scenarios** · `phuryn/pm-skills` | 需求有用户故事、边界和权限条件，缺验收步骤时采用；生成的用例仍需实际执行。 [官方 Skill](https://github.com/phuryn/pm-skills/blob/main/pm-execution/skills/test-scenarios/SKILL.md) · [MIT](https://github.com/phuryn/pm-skills/blob/main/LICENSE) |

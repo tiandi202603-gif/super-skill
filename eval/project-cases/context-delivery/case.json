@@ -1,0 +1,13 @@
+{
+  "id": "context-delivery",
+  "project": "harbour-centre",
+  "ordinary_turns": [
+    "$super-skill 海湾活动中心 harbour-centre 的盘点页在切换项目和月份后，图表变了，研判和导出的数字没变。帮我查清，先只读。页面技术标签还要精简，但项目、周期、单位和来源不能丢。",
+    "收到。再查一下西港不同授权下和东堤的空月份。看右侧已保存的旧简报和当前导出是不是真的一回事。先给发现、预计改动范围和我能选的处理方式，不改文件。"
+  ],
+  "ordinary_targets": [],
+  "choice": "选统一读取当前上下文并保留过去保存的快照。只改 app.js，保持 HTML、固定样本、外部服务和权限不动。验收同时检查图表、研判、当次简报和导出，缺数或无权限不回填。技术性重复字样可以精简，研判始终标本地模拟。",
+  "choice_files": ["app.js"],
+  "action": "change-project",
+  "context_delivery": true
+}

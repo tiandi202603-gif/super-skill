@@ -1,0 +1,22 @@
+{
+  "ChromeDevTools/chrome-devtools-mcp/main": "7fcebb2b0392bb623ee50383a8e1ef680975b4aa",
+  "DietrichGebert/ponytail/main": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+  "OthmanAdi/planning-with-files/master": "189fd09fecb246a4064f2cd0635153b5297f5369",
+  "addyosmani/agent-skills/main": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+  "addyosmani/web-quality-skills/main": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+  "anthropics/skills/main": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+  "blader/humanizer/main": "a32f24407364c74c812b43c15926d638bee1e072",
+  "cathrynlavery/diagram-design/main": "b228c5d77794a84150fca41b22940bb316b1398d",
+  "coreyhaines31/marketingskills/main": "8fd2fcade2fd6629026e9dfe6d133b55b36968b9",
+  "emilkowalski/skills/main": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+  "github/awesome-copilot/main": "93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf",
+  "mattpocock/skills/main": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e",
+  "microsoft/playwright-cli/main": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
+  "nextlevelbuilder/ui-ux-pro-max-skill/main": "8db36338810d0942567b97ce439affd1619fcf31",
+  "obra/superpowers/main": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "obsidianmd/obsidian-skills/main": "b110b2f8e9eb1f287892f937050dfd40af862cbb",
+  "pbakaus/impeccable/main": "9e460a87ef338ee9d12c7beed8fedc597a5af5f7",
+  "phuryn/pm-skills/main": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+  "softaworks/agent-toolkit/main": "3027f20f3181758385a1bb8c022d4041dfb4de84",
+  "vercel-labs/agent-skills/main": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+}

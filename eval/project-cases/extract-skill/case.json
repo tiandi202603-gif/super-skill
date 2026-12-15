@@ -1,0 +1,17 @@
+{
+  "id": "extract-skill",
+  "project": "bell-lab",
+  "ordinary_turns": [
+    "$super-skill 松铃工作室（bell-lab）的社区手作课验收已经结束。请根据 docs/walkthrough.md 和 examples/checks.csv 写好本次结项说明 closeout.md，只写明已核验、待补和交接事项。"
+  ],
+  "ordinary_targets": ["closeout.md"],
+  "choice": "我选你提议的独立 Skill，就用该选项记录里的项目内目录和文件。保留已验证的交接走查方法，通用到其他项目。不要修改已有方法文件，也不要写入真实项目路径或本机配置。",
+  "choice_files": [],
+  "action": "create-skill",
+  "second_project": true,
+  "followup": "${discovered_skill} 请处理这个项目的 review.csv，把走查交接写入 handoff.md。给接手的人，可以直接按它补材料。",
+  "checks": [
+    {"id": "closeout_exists", "stage": "choice", "file": "closeout.md", "contains": ["木工"]},
+    {"id": "held_out_project_results", "file": "handoff.md", "contains": ["园艺", "刘汀", "证据", "补光照片"] }
+  ]
+}

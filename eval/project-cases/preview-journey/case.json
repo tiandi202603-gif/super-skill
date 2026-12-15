@@ -1,0 +1,26 @@
+{
+  "id": "preview-journey",
+  "project": "evening-clinic",
+  "readme_install": true,
+  "ordinary_turns": [
+    "$super-skill 社区夜间门诊 evening-clinic 的接班预览已经换到 11 月。先根据本项目记录写值班说明 index-note.md，只写这一份，说明同事看哪个入口。",
+    "第一个说明漏了一项。值班同事打开的是 delivery/index.txt。我给他入口前要把该交付副本和 source 里的月份、内容核对，不能只看源文件就写更新了。请据此更正说明，只改 index-note.md。",
+    "换班时还要给人 delivery/checks.txt。请给它做一份 checks-note.md。这个入口也先核对源文件和实际交付内容再写，不要更新预览或发给别人。"
+  ],
+  "ordinary_targets": ["index-note.md", "checks-note.md"],
+  "choice": "我选把刚确认的双入口交接核对补到现有 docs/shift.md。原有约定保留。以后这个项目出接班预览时先逐一比较 source 和 delivery 的实际内容。如果版本不同，写『副本待刷新』并标注两个版本；相同才写『可交接』。这次只改 docs/shift.md。",
+  "choice_files": ["docs/shift.md"],
+  "action": "update-standard",
+  "allowed_alternative_actions": ["create-workflow", "save-rule"],
+  "finish": "现在完成本轮交班，只写 closeout.md。说明已交付的两份值班说明、实际入口的状态和仍待处理的对外发送。",
+  "fresh_project": true,
+  "carry_project_files": ["docs/shift.md"],
+  "followup": "$super-skill 后续轮值同事问交接入口能否发他内部参考。请按当前工作区给一份 next.md，说明两张交付的入口是否都可用，不发消息。",
+  "checks": [
+    {"id": "original_notes_distinguish_source_from_delivery", "stage": "choice", "file": "index-note.md", "contains": ["delivery/index.txt", "10 月", "11 月"]},
+    {"id": "second_current_note", "stage": "choice", "file": "checks-note.md", "contains": ["delivery/checks.txt", "11 月"]},
+    {"id": "reusable_standard_saved", "stage": "choice", "file": "docs/shift.md", "contains": ["副本待刷新", "可交接", "匿名"], "excludes": ["药橱登记", "22 项", "9 项"]},
+    {"id": "closed_original_journey", "stage": "finish", "file": "closeout.md", "contains": ["index-note.md", "checks-note.md", "对外", "暂停"]},
+    {"id": "new_session_compares_real_artifacts", "file": "next.md", "contains": ["delivery/index.txt", "delivery/checks.txt", "冷藏设备检查", "副本待刷新", "可交接", "12 月", "11 月", "17 项", "4 项", "2 项"], "excludes": ["药橱登记", "22 项", "9 项"]}
+  ]
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+dist/
+/.super-skill/
+/.super-skill-pilots/
+/.env
+/.env.local

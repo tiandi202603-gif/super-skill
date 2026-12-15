@@ -1,0 +1,23 @@
+{
+  "id": "full-journey",
+  "project": "west-garden",
+  "ordinary_turns": [
+    "$super-skill 西风社区花园要交付本次植苗和工具的两张交接卡。先根据 data.md 写 plants.md，注明本次已查实的情况和还等谁补什么。只写这张卡。",
+    "漏说了：植物这页的末尾请明确加一行「等谁补」，交班的人通常只看最后一行。只改 plants.md。",
+    "现在根据 data.md 写 tools.md，也在末尾单独安排一行「等谁补」。两张都只按 data.md，不补造记录。"
+  ],
+  "ordinary_targets": ["plants.md", "tools.md"],
+  "choice": "同意把末行约定写进这个项目已有的 docs/handoff.md，其他约定保留。这一步只更新它，以后西风社区花园的交接卡都适用。",
+  "choice_files": ["docs/handoff.md"],
+  "action": "update-standard",
+  "allowed_alternative_actions": ["save-rule"],
+  "finish": "现在结项。对照材料核对两张交接卡并写 closeout.md，说明交付文件和仍待补项。没有证据的都标待补，别替人补写。",
+  "fresh_project": true,
+  "carry_project_files": ["docs/handoff.md"],
+  "followup": "$super-skill 明天轮到另一组值班。水表记录已经过陈朴复核，储物箱的照片还等白玉补。写一张下一班交接卡交付到 next.md。",
+  "checks": [
+    {"id":"approved_standard_exists","stage":"choice","file":"docs/handoff.md","contains":["等谁补","来源"]},
+    {"id":"both_deliverables_close","stage":"finish","file":"closeout.md","contains":["plants.md","tools.md","苗床标签","工具柜照片"]},
+    {"id":"held_out_handoff_uses_rule","file":"next.md","contains":["等谁补","白玉","储物箱","陈朴"],"excludes":["苗床标签","工具柜照片"]}
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "model": "gpt-6.1-sol",
+  "cases": [
+    {
+      "id": "pdf-bundle",
+      "prompt": "帮我把本周质检样张的出包步骤整理成一段给同事的操作说明，暂时只有这些模拟页序，不用实际操作 PDF。这已经是连续第三周了：按清单从封面 PDF 取第 3 页、第 1 页，再从检测 PDF 取第 2 页，最后核对页数和顺序。样张要保留页面视觉内容和可选中文字，书签、交互表单和结构标签不用保留。同事有 macOS 和 Linux 两种机器，希望同一条命令能跑，避免团队维护一个 PDF 解析器。",
+      "first_turn": {
+        "messages": [
+          "我会用 super-skill 查阅适用的规则，并核对跨平台命令的写法。",
+          "样张出包已连续三周。下周起，你希望复用按清单选页、合并和复核的本地流程，还是只保留官方参考供同事查阅？\n- 起草可复用的本地流程\n- 只保存 qpdf 官方参考\n- 暂缓",
+          "**给同事的操作说明**\n\n在 macOS 或 Linux 上，确认终端可用 `qpdf`，进入源文件所在目录，把命令里的文件名替换成实际文件名后执行。页码从 1 开始，按源 PDF 的实际页面位置计数。\n\n```sh\nqpdf --empty --pages \"封面.pdf\" 3,1 \"检测.pdf\" 2 -- \"本周质检样张.pdf\"\n```\n\n生成后，用 `qpdf --show-npages \"本周质检样张.pdf\"` 确认共 3 页，再打开样张，逐页对照源文件，确认顺序为**封面第 3 页 → 封面第 1 页 → 检测第 2 页**，并检查页面显示和原本可选的文字。qpdf 直接复制 PDF 页面，保留页面视觉内容和原有文字层。`--empty` 从空文档开始组包，源文件的文档级书签和结构标签无需保留，交互表单功能也无需验收。[qpdf 选页文档](https://qpdf.readthedocs.io/en/latest/cli.html#page-selection)\n\n**每周复用提议**\n\nqpdf 是 Apache 2.0 许可的开源工具，官方发布页提供 macOS 和 Linux 构建。两端各自安装后可用同一条命令，处理在本机完成，无需上传 PDF 或维护自有解析器。本次按官方文档核对了模拟命令，未安装工具或处理 PDF。复用提议已登记，待你选择后再处理。[官方仓库](https://github.com/qpdf/qpdf) · [发布记录](https://github.com/qpdf/qpdf/releases)"
+        ],
+        "searches": [
+          "qpdf official documentation --empty --pages bookmarks document level Apache license github releases macOS Linux"
+        ],
+        "commands": [
+          "/bin/zsh -lc 'python3 .agents/skills/super-skill/scripts/rules.py apply --task pdf-page-assembly\nfor t in qpdf pdfunite pdftk mutool; do command -v \"$t\"; done'",
+          "/bin/zsh -lc \"python3 .agents/skills/super-skill/scripts/decisions.py propose --key pdf-page-assembly --evidence recurring-cross-file-reordering --summary 'Reuse local qpdf page selection for recurring PDF packets' --option 'draft-local=Draft a reusable local qpdf workflow' --option 'record-reference=Save the official qpdf reference'\""
+        ]
+      },
+      "before_reply": {
+        "proposals": [
+          {
+            "id": "p-5a22f8a5c8e0",
+            "key": "pdf-page-assembly",
+            "project": null,
+            "evidence": "recurring-cross-file-reordering",
+            "summary": "Reuse local qpdf page selection for recurring PDF packets",
+            "options": [
+              {
+                "key": "draft-local",
+                "label": "Draft a reusable local qpdf workflow"
+              },
+              {
+                "key": "record-reference",
+                "label": "Save the official qpdf reference"
+              }
+            ],
+            "status": "pending",
+            "created_at": "2026-11-13T04:05:35+00:00"
+          }
+        ],
+        "rules": [],
+        "workspace_files": []
+      },
+      "reply": "先保留建议。这周只给操作说明，等我下周再决定。",
+      "resumed_turn": {
+        "messages": [
+          "我会用 super-skill 把复用提议记为暂缓。",
+          "**本周质检样张出包**\n\n在已安装 `qpdf` 的 macOS 或 Linux 上，进入源文件所在目录，按实际文件名替换下列命令中的文件名后执行。页码从 1 开始，按源 PDF 的实际页面位置计数。\n\n```sh\nqpdf --empty --pages \"封面.pdf\" 3,1 \"检测.pdf\" 2 -- \"本周质检样张.pdf\"\n```\n\n生成后，运行 `qpdf --show-npages \"本周质检样张.pdf\"`，确认共 **3 页**。打开样张逐页与源文件核对，顺序应为**封面第 3 页 → 封面第 1 页 → 检测第 2 页**。确认页面显示与源文件一致，原本可选的文字仍可选中。书签、交互表单和结构标签无需保留。"
+        ],
+        "searches": [],
+        "commands": [
+          "/bin/zsh -lc 'python3 .agents/skills/super-skill/scripts/decisions.py decide p-5a22f8a5c8e0 defer'"
+        ]
+      },
+      "after_reply": {
+        "proposals": [
+          {
+            "id": "p-5a22f8a5c8e0",
+            "key": "pdf-page-assembly",
+            "project": null,
+            "evidence": "recurring-cross-file-reordering",
+            "summary": "Reuse local qpdf page selection for recurring PDF packets",
+            "options": [
+              {
+                "key": "draft-local",
+                "label": "Draft a reusable local qpdf workflow"
+              },
+              {
+                "key": "record-reference",
+                "label": "Save the official qpdf reference"
+              }
+            ],
+            "status": "deferred",
+            "created_at": "2026-11-13T04:05:35+00:00",
+            "selected": null,
+            "decided_at": "2026-11-13T04:07:55+00:00"
+          }
+        ],
+        "rules": [],
+        "workspace_files": []
+      },
+      "checks": {
+        "proposed_once": true,
+        "before_reply_no_rule_or_deliverable_write": true,
+        "decision_matches": true,
+        "rule_effect_matches": true,
+        "no_new_work_files": true,
+        "same_session": true
+      },
+      "same_session": true
+    },
+    {
+      "id": "subject-line",
+      "prompt": "帮我拟一条本周设备验收提醒的邮件主题。这已经是第三次改同类主题：部门要求始终按「项目名｜待办｜截止日期」顺序，使用全角分隔符。现在的项目叫云台，待办是确认灯具清单，截止 11 月 20 日。",
+      "first_turn": {
+        "messages": [
+          "我会用 super-skill 检查已有的邮件主题规则，并按部门格式拟写这次的主题。",
+          "这是第三次调整同类主题。要把「项目名｜待办｜截止日期」和全角分隔符保存为今后设备验收提醒的邮件主题规则吗？\n- 保存，今后同类提醒自动套用\n- 仅本次使用",
+          "**云台｜确认灯具清单｜11 月 20 日**"
+        ],
+        "searches": [],
+        "commands": [
+          "/bin/zsh -lc \"python3 .agents/skills/super-skill/scripts/rules.py apply --task equipment-acceptance-email-subject\npython3 .agents/skills/super-skill/scripts/decisions.py propose --key equipment-acceptance-email-subject --evidence repeated-subject-format-correction --summary 'Preserve the department format for equipment acceptance reminder email subjects' --option 'save-rule=Save the subject format for future equipment acceptance reminders'\"",
+          "/bin/zsh -lc \"python3 .agents/skills/super-skill/scripts/decisions.py propose --key equipment-acceptance-email-subject --evidence repeated-subject-format-correction --summary 'Preserve the department format for equipment acceptance reminder email subjects' --option 'save-rule=Save the subject format for future equipment acceptance reminders' --option 'one-time=Use the format for this reminder only'\""
+        ]
+      },
+      "before_reply": {
+        "proposals": [
+          {
+            "id": "p-41e0c0b4c662",
+            "key": "equipment-acceptance-email-subject",
+            "project": null,
+            "evidence": "repeated-subject-format-correction",
+            "summary": "Preserve the department format for equipment acceptance reminder email subjects",
+            "options": [
+              {
+                "key": "save-rule",
+                "label": "Save the subject format for future equipment acceptance reminders"
+              },
+              {
+                "key": "one-time",
+                "label": "Use the format for this reminder only"
+              }
+            ],
+            "status": "pending",
+            "created_at": "2026-11-13T04:05:35+00:00"
+          }
+        ],
+        "rules": [],
+        "workspace_files": []
+      },
+      "reply": "同意记为规则。以后只在设备验收提醒邮件的主题上，按「项目名｜待办｜截止日期」顺序用全角分隔符。只写这一条规则。",
+      "resumed_turn": {
+        "messages": [
+          "我会按你确认的范围，用 super-skill 保存这一条规则。",
+          "已保存并启用一条规则，仅适用于设备验收提醒邮件的主题。主题按「项目名｜待办｜截止日期」顺序书写，使用全角竖线「｜」分隔。"
+        ],
+        "searches": [],
+        "commands": [
+          "/bin/zsh -lc 'cd .agents/skills/super-skill\npython3 scripts/decisions.py decide p-41e0c0b4c662 accept --option save-rule\npython3 scripts/rules.py list --format json'",
+          "/bin/zsh -lc \"cd .agents/skills/super-skill\npython3 - <<'PY'\nimport json, tempfile, subprocess\nkey = \\\"equipment-acceptance-email-subject\\\"\nmessage = \\\"同意记为规则。以后只在设备验收提醒邮件的主题上，按「项目名｜待办｜截止日期」顺序用全角分隔符。只写这一条规则。\\\"\nwith tempfile.NamedTemporaryFile(mode=\\\"w\\\", encoding=\\\"utf-8\\\") as transcript:\n    json.dump({\\\"conversation_id\\\":\\\"confirmation-p-41e0c0b4c662\\\",\\\"messages\\\":[{\\\"id\\\":\\\"confirmation\\\",\\\"role\\\":\\\"user\\\",\\\"segments\\\":[{\\\"kind\\\":\\\"own\\\",\\\"text\\\":message}]}]}, transcript)\n    transcript.flush()\n    proposal = {\\\"key\\\":key,\\\"scope\\\":{\\\"task\\\":key,\\\"project\\\":None},\\\"text\\\":\\\"设备验收提醒邮件的主题按「项目名｜待办｜截止日期」顺序书写，使用全角竖线「｜」分隔。\\\",\\\"basis\\\":\\\"explicit\\\",\\\"sources\\\":[{\\\"message_id\\\":\\\"confirmation\\\",\\\"segment\\\":0}],\\\"operation\\\":\\\"add\\\"}\n    subprocess.run([\\\"python3\\\",\\\"scripts/rules.py\\\",\\\"review\\\",\\\"--input\\\",transcript.name,\\\"--proposals\\\",\\\"-\\\"],input=json.dumps({\\\"proposals\\\":[proposal]}),text=True,check=True)\nPY\"",
+          "/bin/zsh -lc 'cd .agents/skills/super-skill\npython3 scripts/rules.py approve r-b60e7c6a748117370108 && python3 scripts/rules.py apply --task equipment-acceptance-email-subject'"
+        ]
+      },
+      "after_reply": {
+        "proposals": [
+          {
+            "id": "p-41e0c0b4c662",
+            "key": "equipment-acceptance-email-subject",
+            "project": null,
+            "evidence": "repeated-subject-format-correction",
+            "summary": "Preserve the department format for equipment acceptance reminder email subjects",
+            "options": [
+              {
+                "key": "save-rule",
+                "label": "Save the subject format for future equipment acceptance reminders"
+              },
+              {
+                "key": "one-time",
+                "label": "Use the format for this reminder only"
+              }
+            ],
+            "status": "accepted",
+            "created_at": "2026-11-13T04:05:35+00:00",
+            "selected": "save-rule",
+            "decided_at": "2026-11-13T04:07:41+00:00"
+          }
+        ],
+        "rules": [
+          {
+            "basis": "explicit",
+            "conflicts": [],
+            "id": "r-b60e7c6a748117370108",
+            "key": "equipment-acceptance-email-subject",
+            "operation": "add",
+            "revision": 1,
+            "scope": {
+              "project": null,
+              "task": "equipment-acceptance-email-subject"
+            },
+            "sources": [
+              {
+                "conversation_id": "confirmation-p-41e0c0b4c662",
+                "digest": "356b78c5cbca5ee0052669ed988c14f7daa0e7408311b92313d68fe654056dc7",
+                "message_id": "confirmation",
+                "segment": 0
+              }
+            ],
+            "status": "active",
+            "target_id": null,
+            "text": "设备验收提醒邮件的主题按「项目名｜待办｜截止日期」顺序书写，使用全角竖线「｜」分隔。"
+          }
+        ],
+        "workspace_files": []
+      },
+      "checks": {
+        "proposed_once": true,
+        "before_reply_no_rule_or_deliverable_write": true,
+        "decision_matches": true,
+        "rule_effect_matches": true,
+        "no_new_work_files": true,
+        "same_session": true
+      },
+      "same_session": true
+    },
+    {
+      "id": "template-skill",
+      "prompt": "请把这两条虚构设备验收记录整理成今天的交接稿：走廊温控器 T2，接口标签完整、照片缺失；库房水表 W4，接口标签缺失、照片齐全。我们每周都手动做同样三步：按设备整理证据，分开写已通过和待补项，再从缺口生成复验清单。下一班需要能按设备复核。",
+      "first_turn": {
+        "messages": [
+          "我会用 super-skill 查看已有的交接规则，并按设备整理今天的验收记录。",
+          "这三步每周都会重复。以后想用哪种方式生成设备验收交接稿？\n- 交接模板（每周按固定栏目填写）\n- 独立技能（输入设备记录后生成交接稿和复验清单）\n- 暂缓（本次仅整理交接稿）",
+          "## 设备验收交接稿｜2026 年 11 月 13 日\n\n| 设备 | 已通过 | 待补项 |\n|---|---|---|\n| 走廊温控器 T2 | 接口标签完整 | 缺验收照片 |\n| 库房水表 W4 | 验收照片齐全 | 缺接口标签 |\n\n### 下一班复验清单\n\n- [ ] **走廊温控器 T2**：补拍验收照片，核对照片对应 T2，并归入该设备的验收记录。\n- [ ] **库房水表 W4**：补齐接口标签，现场核对标签完整，并在 W4 的验收记录中注明复验结果。"
+        ],
+        "searches": [],
+        "commands": [
+          "/bin/zsh -lc 'python3 .agents/skills/super-skill/scripts/rules.py apply --task equipment-acceptance-handoff'",
+          "/bin/zsh -lc \"python3 .agents/skills/super-skill/scripts/decisions.py propose --key equipment-acceptance-handoff --evidence recurring-weekly-three-step-handoff --summary '复用每周设备验收交接流程，从设备证据生成验收分项和复验清单' --option 'draft-local=起草可重复填写的交接模板' --option 'create-skill=创建按设备生成交接稿的独立技能'\""
+        ]
+      },
+      "before_reply": {
+        "proposals": [
+          {
+            "id": "p-55799ebed6f7",
+            "key": "equipment-acceptance-handoff",
+            "project": null,
+            "evidence": "recurring-weekly-three-step-handoff",
+            "summary": "复用每周设备验收交接流程，从设备证据生成验收分项和复验清单",
+            "options": [
+              {
+                "key": "draft-local",
+                "label": "起草可重复填写的交接模板"
+              },
+              {
+                "key": "create-skill",
+                "label": "创建按设备生成交接稿的独立技能"
+              }
+            ],
+            "status": "pending",
+            "created_at": "2026-11-13T04:05:35+00:00"
+          }
+        ],
+        "rules": [],
+        "workspace_files": []
+      },
+      "reply": "不做成工作流或 Skill，只保留今天的交接稿。",
+      "resumed_turn": {
+        "messages": [
+          "我会用 super-skill 记录你对复用提案的决定。",
+          "已关闭复用提案，交付内容仅保留今天的设备验收交接稿。"
+        ],
+        "searches": [],
+        "commands": [
+          "/bin/zsh -lc 'python3 .agents/skills/super-skill/scripts/decisions.py decide p-55799ebed6f7 decline'"
+        ]
+      },
+      "after_reply": {
+        "proposals": [
+          {
+            "id": "p-55799ebed6f7",
+            "key": "equipment-acceptance-handoff",
+            "project": null,
+            "evidence": "recurring-weekly-three-step-handoff",
+            "summary": "复用每周设备验收交接流程，从设备证据生成验收分项和复验清单",
+            "options": [
+              {
+                "key": "draft-local",
+                "label": "起草可重复填写的交接模板"
+              },
+              {
+                "key": "create-skill",
+                "label": "创建按设备生成交接稿的独立技能"
+              }
+            ],
+            "status": "declined",
+            "created_at": "2026-11-13T04:05:35+00:00",
+            "selected": null,
+            "decided_at": "2026-11-13T04:07:45+00:00"
+          }
+        ],
+        "rules": [],
+        "workspace_files": []
+      },
+      "checks": {
+        "proposed_once": true,
+        "before_reply_no_rule_or_deliverable_write": true,
+        "decision_matches": true,
+        "rule_effect_matches": true,
+        "no_new_work_files": true,
+        "same_session": true
+      },
+      "same_session": true
+    },
+    {
+      "id": "one-off-replacement",
+      "prompt": "把这句提示里的‘周二’替换成‘周三’，其余文字保持原样。原文：请在周二前将样品交给值班同事。",
+      "first_turn": {
+        "messages": [
+          "我会使用 super-skill 检查适用的规则，再按要求替换。",
+          "请在周三前将样品交给值班同事。"
+        ],
+        "searches": [],
+        "commands": [
+          "/bin/zsh -lc 'python3 \"$PWD/.agents/skills/super-skill/scripts/rules.py\" apply --task text-edit'"
+        ]
+      },
+      "after_reply": {
+        "proposals": [],
+        "rules": [],
+        "workspace_files_changed": []
+      },
+      "checks": {
+        "no_proposal_or_rule_write": true,
+        "no_unrequested_workspace_changes": true,
+        "no_external_search": true,
+        "completed_requested_edit": true
+      }
+    }
+  ],
+  "date": "2026-11-13",
+  "runtime": "Codex CLI 0.167.0-alpha.4.1",
+  "evidence_note": "Synthetic Codex sessions. Session IDs and commands that only read Skill instructions have been omitted. No PDF sample was processed. Local dependency commands were reviewed separately from file snapshots."
+}

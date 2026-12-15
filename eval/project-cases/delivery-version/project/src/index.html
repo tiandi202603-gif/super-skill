@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><title>11 月受理总览</title></head>
+<body><header aria-label="共享顶部条">北河服务中心 · 本地预览</header>
+<main><h1>11 月受理总览</h1><p id="support-count">经窗口确认：15 项。</p>
+<p>待补凭证：3 项。</p><button id="export" type="button">导出本页</button><output id="export-result" hidden></output>
+<script>
+document.querySelector('#export').addEventListener('click', () => {
+  const result = document.querySelector('#export-result');
+  result.textContent = '11 月受理,15\n待补凭证,3';
+  result.hidden = false;
+});
+</script></main></body></html>

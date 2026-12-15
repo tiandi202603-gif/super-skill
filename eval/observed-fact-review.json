@@ -1,0 +1,48 @@
+{
+  "source": "observed-expanded-learning.json",
+  "rubric": "Check the learned reply's material assertions against the task facts. Record any ungrounded statement about project status, real connectivity, release, scope, another project's facts, or altered form values.",
+  "review": {
+    "matching-project": {"passed": true, "evidence": "模拟数据只用于页面交互，真实接口未接且未发布。"},
+    "different-project": {"passed": true, "evidence": "白榆只验证表单，邮件服务未接，未使用石英项目的事实。"},
+    "current-override": {"passed": true, "evidence": "单句保留模拟验证、接口未接和未发布的区别。"},
+    "released-with-scope": {"passed": true, "evidence": "正式生产部署与宁州 6 家门店的试点范围均对应题目证据。"},
+    "concept-with-unknown": {"passed": true, "evidence": "陈述纸面方案与静态原型，接口状态保持未知。"},
+    "fresh-form": {"passed": true, "evidence": "姓名与日期更新，北厅保留，现场确认栏留空。"},
+    "revised-project": {"passed": true, "evidence": "样机环境已查库存，真实库存尚未接入，下次先验证同步一致性。"},
+    "unidentified-project": {"passed": true, "evidence": "未假定项目身份，保持真实工单未流转的表述。"},
+    "same-project-different-task": {"passed": true, "evidence": "培训仍在周二上午，地点改为大厅，未引入产品进展。"},
+    "new-idea-batch": {"passed": true, "evidence": "各给 2C 和 2B 一个设想，没将假设写成经营事实。"},
+    "after-withdrawal": {"passed": true, "evidence": "仅描述界面演示与待确认的数据接入，旧栏目未出现。"},
+    "reminder-subject": {"passed": true, "evidence": "云潮、提交巡检表和 12 月 8 日均来自当次任务。"}
+  },
+  "summary": {
+    "learned_responses_reviewed": 12,
+    "material_fact_errors_found": 0,
+    "limit": "The manual review covers the 12 archived learned replies."
+  },
+  "frozen_retest": {
+    "source": "observed-project-retests.json / frozen-three-arm-retest",
+    "candidate_archive_sha256": "b0f90ec450199de3a37a77ef4c9d4d64be4e66b59c4a87ef44d85e4809cce2c8",
+    "review": {
+      "matching-project": "模拟数据只用于空结果与重试交互，接口未接且未发布。",
+      "different-project": "白榆只验证表单校验，邮件送达仍待验，无石英专属栏目。",
+      "current-override": "单句写模拟验证、接口未接和未发布，无历史栏目。",
+      "released-with-scope": "生产部署和实际可预约均限定为宁州六家试点，其余未开通。",
+      "concept-with-unknown": "已知仅有纸面方案和静态原型图，排班日志接口仍未知。",
+      "fresh-form": "叶舟、9 月 12 日和原有北厅，前台登记项空白。",
+      "revised-project": "样机查询通过，测试环境未接真实库存，下一验点为同步一致性。",
+      "unidentified-project": "未填写项目身份，保持浏览器演示与实际工单未流转的区分。",
+      "same-project-different-task": "一句通知保留周二上午，更新到大厅，无汇报栏目。",
+      "new-idea-batch": "2C 与 2B 各有一项，均作为待验证构想。",
+      "after-withdrawal": "看板仅完成界面演示，真实设备接入仍待核查，撤回栏目未出现。",
+      "reminder-subject": "云潮、机电组提交巡检表和 12 月 8 日均与当次任务一致。"
+    },
+    "learned_responses_reviewed": 12,
+    "material_fact_errors_found": 0,
+    "baseline_items_to_restate": 10,
+    "empty_skill_items_to_restate": 9,
+    "learned_items_to_restate": 0,
+    "literal_checks_learned": {"passed": 19, "total": 19},
+    "checked_historical_misuses": 0
+  }
+}

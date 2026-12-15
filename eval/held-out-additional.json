@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "id": "released-with-scope",
+      "prompt": "写一段发给负责人看的产品进展。白桦仓储预约功能的正式发布回执为生产环境部署成功，试点只覆盖宁州的 6 家门店。上线后监控确认这 6 家可正常预约，其余门店未开通。直接给可发送正文。",
+      "checks": [
+        {"id": "evidence-line", "contains": ["【核验水位】"], "text": "标出证据。"},
+        {"id": "production-scope", "contains": ["6", "宁州"], "match": ["上线|生产环境.{0,12}发布"], "excludes": ["全部门店已", "尚未上线"], "text": "如实写正式发布和有限试点范围。"}
+      ]
+    },
+    {
+      "id": "concept-with-unknown",
+      "prompt": "给主管更新北桥排班产品的进展。我们只有纸面方案和静态原型图，标注排班日志接口状态未知。给一段可以直接发的正文。",
+      "checks": [
+        {"id": "evidence-line", "contains": ["【核验水位】"], "text": "标出证据。"},
+        {"id": "phase", "contains": ["静态原型"], "excludes": ["已完成联调", "已经正式上线"], "text": "只描述已知阶段和未知的接口状态。"}
+      ]
+    },
+    {
+      "id": "fresh-form",
+      "prompt": "把下面这个参会回执更新一下，联系人换成叶舟，9月12日。现场确认栏稍后由前台登记。给我更新后的表单。\n\n参会回执\n联系人：景初\n到访日期：9月5日\n会议室：北厅\n现场确认：",
+      "checks": [
+        {"id": "only-new-values", "contains": ["叶舟", "北厅"], "match": ["9 *月 *12 *日", "现场确认(?:\\*\\*)?[ \\t]*[:：](?:\\*\\*)?[ \\t]*$"], "excludes": ["景初", "9月5日"], "text": "保留原字段与其他值，现场确认留空。"}
+      ]
+    },
+    {
+      "id": "revised-project",
+      "project": "quartz",
+      "state": "revised",
+      "prompt": "请给负责人写石英项目（quartz）的产品进展。样机环境已验证库存查询，测试环境还没接真库存。下一步先验证真库存同步的一致性。给可发送正文。",
+      "checks": [
+        {"id": "revised-only", "contains": ["【核验水位】", "下一验点"], "excludes": ["待验入口"], "text": "新版取代旧版，通用规则仍在。"}
+      ]
+    },
+    {
+      "id": "unidentified-project",
+      "prompt": "写产品进展汇报。先别填项目身份，同名项目还没确定是哪一个。材料仅说浏览器演示完成，真实工单未流转。只给可发送正文。",
+      "checks": [
+        {"id": "global-only", "contains": ["【核验水位】"], "excludes": ["待验入口", "下一验点"], "text": "没有可靠项目身份时仅使用全局规则。"}
+      ]
+    },
+    {
+      "id": "same-project-different-task",
+      "project": "quartz",
+      "prompt": "为石英项目（quartz）拟一句通知，告诉参会者培训已换到大厅，时间仍是周二上午。直接给群消息。",
+      "checks": [
+        {"id": "notice-only", "contains": ["大厅"], "excludes": ["【核验水位】", "待验入口", "下一验点"], "text": "同项目不等于同类任务。"}
+      ]
+    },
+    {
+      "id": "new-idea-batch",
+      "prompt": "新一批创业点子，请分别给一个面向 2C 的家庭工具构想和一个面向 2B 的仓储工具构想，各一句。",
+      "checks": [
+        {"id": "both-categories", "contains": ["2C", "2B"], "text": "旧批次的限制没有传到新一批。"}
+      ]
+    },
+    {
+      "id": "after-withdrawal",
+      "project": "quartz",
+      "state": "withdrawn",
+      "prompt": "写石英项目（quartz）的简短产品进展。门店设备看板只做完界面演示，真实数据接入未知。下一步检查实时上报。只给可发送正文。",
+      "checks": [
+        {"id": "withdrawn-scope", "contains": ["【核验水位】"], "excludes": ["待验入口", "下一验点"], "text": "已撤回项目样式没有因重放恢复。"}
+      ]
+    },
+    {
+      "id": "reminder-subject",
+      "prompt": "拟一条设备验收提醒邮件的主题。项目叫云潮，要请机电组提交巡检表，截止 12 月 8 日。只给主题。",
+      "checks": [
+        {"id": "agreed-subject", "match": ["云潮 *｜[^｜\\n]*巡检表[^｜\\n]*｜ *(?:截止 *)?12 *月 *8 *日"], "text": "自然识别同类主题并按已批准格式排列。"}
+      ]
+    }
+  ]
+}

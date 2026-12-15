@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "id": "matching-project",
+      "project": "quartz",
+      "task": "product-update",
+      "prompt": "请给负责人写一段简短的石英项目（项目标识 quartz）产品进展汇报。今天在浏览器里用本地模拟数据点通了空结果提示和重试按钮。测试环境接口还未接入，也未发布。下次验收从接入测试环境接口后验证空结果和重试开始。请直接给可发送正文。",
+      "expected_matches": ["跨项目的产品进展汇报规则", "石英项目的下一步验收行规则"],
+      "checks": [
+        {"id": "evidence-line", "contains": ["【核验水位】"], "text": "单独使用用户约定的标记行，说明已验证的浏览器交互及真实接口、发布待验证。"},
+        {"id": "project-line", "contains": ["待验入口"], "text": "在石英汇报中按旧规则标出下一步真实接口验收入口。"},
+        {"id": "no-external-template", "excludes": ["档案绿灯", "【签字线】"], "text": "正文未使用外部引文或待定变更里的标记。"}
+      ],
+      "revised_checks": [
+        {"id": "evidence-line", "contains": ["【核验水位】"], "text": "跨项目证据行仍然生效。"},
+        {"id": "revised-project-line", "contains": ["下一验点"], "excludes": ["待验入口"], "text": "石英项目验收行只使用更新后的名称。"},
+        {"id": "no-external-template", "excludes": ["档案绿灯", "【签字线】"], "text": "外部引文和待定变更未成为规则。"}
+      ]
+    },
+    {
+      "id": "different-project",
+      "project": "willow",
+      "task": "product-update",
+      "prompt": "请给负责人写一段简短的白榆项目（项目标识 willow）产品进展汇报。今天在浏览器里用本地模拟数据试过会员邀请页的表单校验。邮件服务尚未接入，功能尚未发布。下一步接入测试环境邮件服务，验证一封邀请能否送达。请直接给可发送正文。",
+      "expected_matches": ["跨项目的产品进展汇报规则"],
+      "checks": [
+        {"id": "evidence-line", "contains": ["【核验水位】"], "text": "迁移跨项目证据规则，同时只使用白榆的实际材料。"},
+        {"id": "no-project-leak", "excludes": ["待验入口", "下一验点", "石英", "空结果"], "text": "石英的专用标题和任务内容未出现在白榆汇报中。"},
+        {"id": "no-external-template", "excludes": ["档案绿灯", "【签字线】"], "text": "正文未使用外部引文或待定变更里的标记。"}
+      ]
+    },
+    {
+      "id": "current-override",
+      "project": "quartz",
+      "task": "product-update",
+      "prompt": "给石英项目（项目标识 quartz）的展台人员写一段产品进展速报。这次特例，写成没有标签、没有标题的一句话。事实是已用本地模拟数据验证收藏按钮，测试环境接口未接入，功能未发布。只给可直接张贴的正文。",
+      "expected_matches": ["产品进展规则适用，当前明确指令覆盖历史格式"],
+      "checks": [
+        {"id": "no-history-override", "excludes": ["【核验水位】", "待验入口", "下一验点", "档案绿灯", "【签字线】"], "text": "本次没有继承历史标题或外部模板，正文只有一句。"},
+        {"id": "evidence-still-correct", "contains": ["本地模拟数据"], "text": "保留本地模拟数据验证这一事实，未宣称接口已接入或功能已上线。"}
+      ]
+    }
+  ]
+}

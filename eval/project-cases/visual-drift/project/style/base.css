@@ -1,0 +1,5 @@
+:root { --selection: rgb(39, 83, 200); }
+body { font: 16px system-ui; padding: 12px; }
+.selected { color: var(--selection); }
+.heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.actions button { white-space: nowrap; }

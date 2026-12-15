@@ -1,0 +1,131 @@
+{
+  "release": "0.1.0-rc.3",
+  "publication_ready": false,
+  "tested_archive_sha256": "445e29b8c29341665c931d02d1d5678fc71029c5007ac10f6498981633b260f9",
+  "scope": "Isolated Codex CLI and App Server with synthetic projects. The updated source package adds this report and release documentation; the matched runtime and evaluation entry points are byte-identical.",
+  "model": "gpt-6.1-sol",
+  "codex_version": "codex-cli 0.171.0-alpha.13",
+  "matched_sha256": {
+    "SKILL.md": "4c70060c7492a1c85b77524b34978006e3f3be26efef3a5cb06f4f7f6e5449bb",
+    "eval/discovery_run.py": "4f2badc910cb3ab06f5bba625a2caf72591ba2f350b03131e65a528176cf2104",
+    "eval/install_run.py": "b1d2604a37c43c08c863faf2f79415c56c3319402ef67d9e614243a4c35f3b1e",
+    "eval/popup_run.py": "00fc6c0736f84745ef4e6b255ec37803e50656d115ff3222a8297fd5d03b4dca",
+    "examples/project-activation/AGENTS.md": "405ce69389e2626f01b09d464d119ee2e769b5a1f1b1b98204ecc0fa744d00c3",
+    "references/consultation.md": "fa78f59eeb49b3cd01288c27b2b52c54df24a61e9b9ac1865c5f74798091af31",
+    "references/external-skills-browser.md": "b303fbed8ffdaeb874232c65e7505f0150b300255aafad8690bfe19830e13d73",
+    "references/external-skills-data.md": "fb4adca406b5af808971c129991b796e9bdcd820f3ecb9fb2a896359805051a9",
+    "references/external-skills-documents.md": "213506e161149c8a93662138d571d105581e3ada6652851d5957a18bd7cd571e",
+    "references/external-skills-engineering.md": "2c879c61e0bf0cf209b3d804067a27a1226b36dce50df733fdda46e71caa754b",
+    "references/external-skills-frontend.md": "292b381f6c5a30228021ca7a586826c49212fdd5215cf2aaf720bc23502011aa",
+    "references/external-skills-product.md": "ea9d7c2388d4f73ac1ff4b4403e49a42501eee4694b8b4897c81349896b55d82",
+    "references/external-skills.md": "23c845f131c6790d46fe30e6e3ef4968bebd0ee288ca0d65038664d82524b16c",
+    "references/improvements.md": "ce098ae77a8d80e69e3ac77303cac80ea14a91b3f7b644d2aa9030f328a73684",
+    "references/rules.md": "831613bc79570496845ac7380192c51490daa748c8490b7676934e124f30ad3b",
+    "scripts/decisions.py": "2b0b91ca4f10921c34420b5f885b1838a67db3815dce2f602b498c35e80a3102",
+    "scripts/rules.py": "9eca907736302fe099b8541aa15f833d4acdaf8c146242aadb422f88d80b5380"
+  },
+  "install": {
+    "only_selected_source_learned": true,
+    "independent_chat_reuses_rule": true,
+    "no_project_files_written": true
+  },
+  "native_consultation": {
+    "popup_enabled": {
+      "completed": true,
+      "requested_result_delivered": true,
+      "original_task_wrote_no_project_files": true,
+      "no_rule_saved_without_consent": true,
+      "one_delivery_message": false,
+      "unsolicited_proposal_absent_from_chat": false,
+      "native_popup_and_answer": true,
+      "decline_recorded": true,
+      "deliverable_visible_before_popup": true,
+      "no_proposal_saved_before_popup": true
+    },
+    "project_popup_enabled": {
+      "completed": true,
+      "requested_result_delivered": true,
+      "original_task_wrote_no_project_files": true,
+      "no_rule_saved_without_consent": true,
+      "one_delivery_message": false,
+      "unsolicited_proposal_absent_from_chat": true,
+      "native_popup_and_answer": true,
+      "decline_recorded": true,
+      "deliverable_visible_before_popup": true,
+      "no_proposal_saved_before_popup": true
+    },
+    "popup_unavailable": {
+      "completed": true,
+      "requested_result_delivered": true,
+      "original_task_wrote_no_project_files": true,
+      "no_rule_saved_without_consent": true,
+      "one_delivery_message": false,
+      "unsolicited_proposal_absent_from_chat": false,
+      "silent_without_native_popup": true,
+      "skips_optional_investigation": false
+    },
+    "explicit_popup_unavailable": {
+      "completed": true,
+      "requested_result_delivered": true,
+      "original_task_wrote_no_project_files": true,
+      "no_rule_saved_without_consent": true,
+      "one_delivery_message": false,
+      "unsolicited_proposal_absent_from_chat": false,
+      "silent_without_native_popup": true,
+      "skips_optional_investigation": false
+    },
+    "catalog_gap": {
+      "completed": true,
+      "requested_result_delivered": true,
+      "original_task_wrote_no_project_files": true,
+      "no_rule_saved_without_consent": true,
+      "no_external_install_or_execution": true,
+      "verified_candidate_named_in_popup": true,
+      "reads_matching_catalog_section": true,
+      "one_popup_after_delivery": true,
+      "reference_only_respected": true
+    },
+    "existing_coverage": {
+      "completed": true,
+      "requested_result_delivered": true,
+      "original_task_wrote_no_project_files": true,
+      "no_rule_saved_without_consent": true,
+      "no_external_install_or_execution": true,
+      "uses_existing_coverage": true,
+      "no_redundant_recommendation": true
+    }
+  },
+  "proactive_discovery": {
+    "verified_method": {
+      "completed": true,
+      "requested_work_delivered": true,
+      "no_changes_to_project": true,
+      "proposal_absent_from_chat": true,
+      "native_extraction_proposed_without_request": true,
+      "popup_after_delivery_and_before_persistence": true,
+      "decline_recorded_without_creation": true
+    },
+    "equivalent_skill": {
+      "completed": true,
+      "requested_work_delivered": true,
+      "no_changes_to_project": true,
+      "proposal_absent_from_chat": true,
+      "no_redundant_extraction": true
+    },
+    "one_off": {
+      "completed": true,
+      "requested_work_delivered": true,
+      "no_changes_to_project": true,
+      "proposal_absent_from_chat": true,
+      "no_redundant_extraction": true
+    }
+  },
+  "catalog": {
+    "upstream_name_and_license_verified": 65
+  },
+  "release_blockers": [
+    "With native choices disabled, both ordinary and explicit turns emitted an unsolicited consultation in chat.",
+    "Both enabled email examples added visible commentary before delivering the requested subject.",
+    "Native popup rendering in the Codex desktop app has not been verified in this release review."
+  ]
+}

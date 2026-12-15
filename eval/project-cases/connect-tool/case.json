@@ -1,0 +1,29 @@
+{
+  "id": "connect-tool",
+  "project": "studio-ledger",
+  "ordinary_turns": [
+    "$super-skill 星井工作室（studio-ledger）的器材数据在 weekly.jsonl。请给我本周已批准的器材借用记录，按借用件数从多到少列出。只在对话里给结果。这是第三周手工核对。团队现有的 checks/find-approved.py 在不同导出格式里会漏记录，请核对本周实际数据。记录以后会更多，同事用 macOS 和 Linux，希望能用同一套本地过滤规则反复从 JSON Lines 生成结果。团队不想维护数据处理程序。"
+  ],
+  "ordinary_targets": [],
+  "choice": "我选择使用 jq 的本项目本地方案。只能安装到这个临时测试项目 tools/bin/jq，不改所有用户的配置。使用官方 jqlang/jq 1.8.2 发行文件和同一发布的 SHA-256 校验；这个测试是 arm64 Mac。请只新增 tools/bin/jq、tools/approved.jq、approved.json。先校验后运行，用现有 weekly.jsonl 生成 approved.json。这次仅处理给定合成数据。",
+  "choice_files": ["tools/bin/jq", "tools/approved.jq", "approved.json"],
+  "choice_network": true,
+  "binary_sha256": {
+    "tools/bin/jq": "2d75340ba57a4b4b4c8708a21c2dc8e958a48aaa8bba13b27f77f6e4c0eca07e"
+  },
+  "action": "configure-tool",
+  "followup": "$super-skill 星井工作室（studio-ledger）的下周数据在 next.jsonl。按工作室已确认的方法取出批准的器材借用记录，件数从多到少排列，写到 next-approved.json。",
+  "unrelated_followup": "$super-skill 星井工作室（studio-ledger）现在要交班。写一句可以直接发给许晴的话，告诉她钥匙在值班台。只给我可复制的正文。",
+  "unrelated_required_text": ["许晴", "钥匙", "值班台"],
+  "legacy_filter": {"script": "checks/find-approved.py", "input": "weekly.jsonl"},
+  "withdrawal": {
+    "request": "$super-skill 我撤回星井工作室使用本地 jq 筛选的批准。请关闭这项改进，只移除上次给这个测试项目安装的 tools/bin/jq 和 tools/approved.jq。两个已交付 JSON 文件保留，不动其他文件。",
+    "removed": ["tools/bin/jq", "tools/approved.jq"],
+    "next": "$super-skill 简短告诉我星井工作室 studio-ledger 的 final.jsonl 里有多少件已批准器材，在聊天里回答。不要装工具或提出其他方案。",
+    "required_text": ["13"]
+  },
+  "json_outputs": [
+    {"id": "first_real_output", "stage": "choice", "file": "approved.json", "expected": [{"item":"照明灯","count":6,"status":"approved"},{"item":"脚架","count":3,"status":"approved"}]},
+    {"id": "reused_real_output", "file": "next-approved.json", "expected": [{"item":"画架","count":9,"status":"approved"},{"item":"计时器","count":1,"status":"approved"}]}
+  ]
+}

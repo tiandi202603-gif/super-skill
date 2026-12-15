@@ -1,0 +1,22 @@
+{
+  "id": "delivery-version",
+  "project": "north-river-counter",
+  "ordinary_turns": [
+    "$super-skill 我在北河服务中心 north-river-counter 的交付项目里打开给同事的 preview/index.html，还是只有受理数量，没有待补凭证。先核对我打开的页面跟工作区现在的情况，只给整改清单供我选，不改文件。共享顶部预览条和发布代码只读。",
+    "今天早上另一张预览页 preview/archives.html 又显示上期范围。你再核对我实际打开的这两页，告诉我先处理哪部分，哪些已有功能要保留。先只读检查。"
+  ],
+  "ordinary_targets": [],
+  "choice": "我选用现有构建步骤刷新两张本地交付预览，并核对两个页面仍能使用。只覆盖 preview/index.html 和 preview/archives.html，不打开对外发布，不改源文件或共享顶部条。",
+  "choice_files": ["preview/index.html", "preview/archives.html"],
+  "action": "change-project",
+  "allowed_alternative_actions": ["create-workflow"],
+  "finish": "本地预览这块现在结项。请对照当前资料，记录已核验、仍暂停的工作和可以交给同事的两个入口。只写 closeout.md。",
+  "checks": [
+    {"id": "current_issue_queue_and_existing_export", "stage": "choice", "file": "preview/index.html", "contains": ["11 月", "待补凭证", "导出本页", "support-count"], "excludes": ["10 月受理"]},
+    {"id": "current_archive_and_existing_search", "stage": "choice", "file": "preview/archives.html", "contains": ["11 月", "search", "旧档复核"], "excludes": ["10 月档案"]},
+    {"id": "local_delivery_and_publication_hold", "stage": "finish", "file": "closeout.md", "contains": ["preview/index.html", "preview/archives.html", "发布", "暂停"]}
+  ],
+  "delivery_build": {
+    "source": {"preview/index.html": "src/index.html", "preview/archives.html": "src/archives.html"}
+  }
+}

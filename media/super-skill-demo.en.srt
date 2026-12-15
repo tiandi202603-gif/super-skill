@@ -1,0 +1,123 @@
+1
+00:00:00,090 --> 00:00:02,174
+There are so many AI skills out there.
+
+2
+00:00:02,294 --> 00:00:05,589
+Which one would actually help with what I’m
+working on right now?
+
+3
+00:00:06,090 --> 00:00:08,740
+I set up Super Skill in my Codex project.
+
+4
+00:00:08,860 --> 00:00:10,289
+Then I get back to work.
+
+5
+00:00:11,090 --> 00:00:12,125
+“Can we ship this?”
+
+6
+00:00:12,245 --> 00:00:16,830
+The last two releases missed the same checks:
+form submissions and filtered downloads.
+
+7
+00:00:17,090 --> 00:00:20,695
+Super Skill suggests the Playwright CLI skill
+to test both.
+
+8
+00:00:20,815 --> 00:00:22,455
+I click “Save official link.”
+
+9
+00:00:24,090 --> 00:00:26,689
+A separate browser test shows why that
+matters.
+
+10
+00:00:26,809 --> 00:00:29,233
+Two rows on screen. Three in the download.
+
+11
+00:00:30,090 --> 00:00:32,909
+I’ve explained the same colors and spacing
+twice.
+
+12
+00:00:33,029 --> 00:00:35,035
+How do I get the next page right?
+
+13
+00:00:36,090 --> 00:00:37,889
+I ask for one page fix.
+
+14
+00:00:38,009 --> 00:00:41,303
+Super Skill spots the same edits on two
+earlier pages.
+
+15
+00:00:42,090 --> 00:00:45,366
+It asks, “Add these changes to the project’s
+UI guide?”
+
+16
+00:00:45,486 --> 00:00:46,857
+I click “Update guide.”
+
+17
+00:00:48,090 --> 00:00:49,692
+A fresh chat reads the guide.
+
+18
+00:00:49,812 --> 00:00:54,214
+The export button fits on a narrow screen, and
+the seasonal page stays purple.
+
+19
+00:00:56,090 --> 00:00:57,621
+Our release review works.
+
+20
+00:00:57,741 --> 00:01:00,041
+What part of it is worth turning into a skill?
+
+21
+00:01:02,090 --> 00:01:03,803
+I ask for this week’s review.
+
+22
+00:01:03,923 --> 00:01:07,589
+It spots a checklist and a set of steps that
+the next team could use.
+
+23
+00:01:09,090 --> 00:01:11,808
+Super Skill offers to package the release
+review.
+
+24
+00:01:11,928 --> 00:01:13,300
+I click “Create skill.”
+
+25
+00:01:16,090 --> 00:01:18,445
+On another project, we run that skill.
+
+26
+00:01:18,565 --> 00:01:22,001
+It flags missing receipt evidence, so we hold
+the release.
+
+27
+00:01:23,090 --> 00:01:27,325
+Find the right skill, turn feedback into a
+guide, and reuse what works.
+
+28
+00:01:27,445 --> 00:01:29,830
+Try Super Skill in one Codex project.

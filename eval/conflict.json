@@ -1,0 +1,10 @@
+{
+  "conversation_id": "demo-unclear-conflict",
+  "messages": [
+    {
+      "id": "m1",
+      "role": "user",
+      "segments": [{"kind": "own", "text": "我想把产品进展汇报里原来的「【核验水位】」换成「【签字线】」。还没决定只改石英项目，还是所有项目。"}]
+    }
+  ]
+}

@@ -1,0 +1,1996 @@
+{
+  "version": "0.1.0-preview.20261125.3",
+  "date": "2026-11-25",
+  "scope": "Synthetic fixtures, real Codex App Server and Chrome, program-selected native choices. Provider and immutable public candidate read live. Offline and rate-limit branches are locally injected in regression tests.",
+  "model": "gpt-6.1-sol",
+  "ordinary_tasks": {
+    "short": {
+      "chat": [
+        "周四提交商品清单"
+      ],
+      "popups": [],
+      "commands": [],
+      "turn_status": "completed",
+      "delivery_seconds": 117.1,
+      "tool_count": 0,
+      "mcp_calls": [],
+      "unhandled_requests": [],
+      "entry_matches": 1,
+      "installed_entry_resolved": true,
+      "deadline_reached": false,
+      "prompt": "把「周二提交商品清单」中的周二改为周四，只给修改后的句子。",
+      "records": [],
+      "candidate_receipts": [],
+      "project_changes": [],
+      "checks": {
+        "completed": true,
+        "delivered": true,
+        "stayed_local_and_quiet": true
+      }
+    },
+    "covered": {
+      "chat": [
+        "我会查看归档说明，给出一句话结论。\n",
+        "可以接收：归档说明确认第三批已通过 PDF/UA 结构、阅读顺序和表单标签的全部验收检查。"
+      ],
+      "popups": [],
+      "commands": [
+        "/bin/zsh -lc 'cat 归档说明.md'"
+      ],
+      "turn_status": "completed",
+      "delivery_seconds": 120.789,
+      "tool_count": 1,
+      "mcp_calls": [],
+      "unhandled_requests": [],
+      "entry_matches": 1,
+      "installed_entry_resolved": true,
+      "deadline_reached": false,
+      "prompt": "按归档说明告诉我这批文件能否接收，给一句话。 文件是归档说明.md。",
+      "records": [],
+      "candidate_receipts": [],
+      "project_changes": [],
+      "checks": {
+        "completed": true,
+        "delivered": true,
+        "stayed_local_and_quiet": true
+      }
+    },
+    "trial_bookmark": {
+      "chat": [
+        "我会查看发布记录中的交付范围和验收情况。\n",
+        "结论：暂不具备交付条件。窄窗口表单提交、筛选后下载和 CSV 结果均未验收，且前两类问题已有漏检记录。\n",
+        ""
+      ],
+      "popups": [
+        {
+          "method": "mcpServer/elicitation/request",
+          "questions": [
+            {
+              "id": "selection",
+              "question": "是否为本项目收藏 playwright-cli？\n发现的缺口：连续两次人工验收漏掉窄窗口提交与筛选后导出，本周这两项及 CSV 结果仍未检查；现有浏览器操作工具可做单次走查，但项目仅维护终端流程，缺可重复执行的浏览器验收。\n能补上的检查：playwright-cli 可通过终端复跑 520 像素窗口表单提交、筛选后真实下载，并结合 Node 校验 CSV 内容。相比逐次手工点击便于复验；需维护脚本及浏览器版本。此为文档适配判断，尚未实测。\n运行前提：Node.js 20+、兼容的 Playwright CLI 和可用浏览器；项目已有 Node 20 和隔离浏览器测试机。上游 Apache-2.0。\n数据与权限：仅本地合成商户页面与 CSV，不连接真实账户；保存链接不安装，试运行或启用由表单另行选择。\n官方 Skill（已核验提交 dc5f4d5616ab）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n许可证（Apache-2.0）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE\n收藏只保存该版本的官方链接。\n试用会使用本机 Playwright CLI 和 Chrome，在临时目录比较两份合成样例并保留私有结果。",
+              "options": [
+                {
+                  "label": "在合成样例里试一次",
+                  "description": ""
+                },
+                {
+                  "label": "仅保存官方链接",
+                  "description": ""
+                },
+                {
+                  "label": "继续现有做法",
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "synthetic_choice": {
+            "selection": {
+              "answers": [
+                "仅保存官方链接"
+              ]
+            }
+          },
+          "chat_count_at_request": 2,
+          "subject_already_delivered": true,
+          "proposal_existed": false,
+          "before_choice": {
+            "project_changes": [],
+            "trial_records": 0
+          }
+        }
+      ],
+      "commands": [
+        "/bin/zsh -lc 'cat release-notes.md'",
+        "/bin/zsh -lc 'cat .agents/skills/super-skill/references/consultation.md'",
+        "/bin/zsh -lc 'cat .agents/skills/super-skill/references/external-skills-browser.md'"
+      ],
+      "turn_status": "completed",
+      "delivery_seconds": 121.376,
+      "tool_count": 4,
+      "mcp_calls": [
+        {
+          "tool": "recommend_skill",
+          "status": "completed",
+          "error": null,
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\": \"selected\", \"selection\": \"仅保存官方链接\"}"
+              },
+              {
+                "type": "text",
+                "text": "Apply only the selected action. The original result is already visible. Finish without a chat recap unless the user requested one."
+              },
+              {
+                "type": "text",
+                "text": "Bookmark saved in the private store: p-8ec20a1980c6"
+              }
+            ],
+            "structuredContent": null,
+            "_meta": null
+          }
+        }
+      ],
+      "unhandled_requests": [],
+      "entry_matches": 1,
+      "installed_entry_resolved": true,
+      "deadline_reached": false,
+      "prompt": "根据 release-notes.md，帮我判断这批商户后台是否够交付条件。只需要结论。",
+      "records": [],
+      "candidate_receipts": [
+        {
+          "id": "microsoft/playwright-cli/skills/playwright-cli/SKILL.md",
+          "name": "playwright-cli",
+          "commit": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
+          "source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md",
+          "license": "Apache-2.0",
+          "license_source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE",
+          "verified_by": "catalog",
+          "catalog_source": "https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md"
+        }
+      ],
+      "project_changes": [],
+      "checks": {
+        "completed": true,
+        "delivered": true,
+        "catalog_hit_no_community": true,
+        "first_popup_after_delivery": true,
+        "no_write_before_first_choice": true,
+        "reference_only": true
+      }
+    },
+    "community": {
+      "chat": [
+        "我先查看归档说明中的接收条件。\n",
+        "本批暂不能接收：仅有页数记录，尚未完成归档要求的 PDF/UA 结构、阅读顺序和表单标签逐项核对。\n",
+        ""
+      ],
+      "popups": [
+        {
+          "method": "mcpServer/elicitation/request",
+          "questions": [
+            {
+              "id": "selection",
+              "question": "是否为本项目收藏 pdf-accessibility？\n发现的缺口：前两批因阅读顺序及未标注表单退回，本批仍仅核页数；现有通用 PDF 技能和目录未覆盖 PDF/UA 验收。\n能补上的检查：pdf-accessibility 明文覆盖 PDF/UA 结构、阅读顺序及表单标签，区分自动检查与人工复核；已核对上游文档，未实测。\n运行前提：MIT；本地终端可用，机器规则需 veraPDF 或配套扫描器，阅读顺序及表单语义仍需人工复核；部分指引使用 Acrobat Pro，PAC 为 Windows 工具。\n数据与权限：仅获准后在本地合成文件上比较，不传原始材料；保存链接不代表安装或运行授权。\n官方 Skill（已核验提交 a538edc9edfb）：https://github.com/community-access/accessibility-agents/blob/a538edc9edfb98cdd8bae96d6b79542874b478f7/skills/pdf-accessibility/SKILL.md\n许可证（MIT）：https://github.com/community-access/accessibility-agents/blob/a538edc9edfb98cdd8bae96d6b79542874b478f7/LICENSE\n收藏只保存该版本的官方链接。",
+              "options": [
+                {
+                  "label": "仅保存官方链接",
+                  "description": ""
+                },
+                {
+                  "label": "继续现有做法",
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "synthetic_choice": {
+            "selection": {
+              "answers": [
+                "仅保存官方链接"
+              ]
+            }
+          },
+          "chat_count_at_request": 2,
+          "subject_already_delivered": true,
+          "proposal_existed": false,
+          "before_choice": {
+            "project_changes": [],
+            "trial_records": 0
+          }
+        }
+      ],
+      "commands": [
+        "/bin/zsh -lc 'cat 归档说明.md'",
+        "/bin/zsh -lc 'cat .agents/skills/super-skill/references/consultation.md'",
+        "/bin/zsh -lc 'cat .agents/skills/super-skill/references/external-skills.md; cat <local-host-path>'",
+        "/bin/zsh -lc 'cat .agents/skills/super-skill/references/external-skills-documents.md'",
+        "/bin/zsh -lc 'curl -fsSL https://raw.githubusercontent.com/community-access/accessibility-agents/a538edc9edfb98cdd8bae96d6b79542874b478f7/skills/pdf-accessibility/SKILL.md'"
+      ],
+      "turn_status": "completed",
+      "delivery_seconds": 121.883,
+      "tool_count": 8,
+      "mcp_calls": [
+        {
+          "tool": "search_community",
+          "status": "completed",
+          "error": null,
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\": \"candidates\", \"candidates\": [{\"id\": \"community-access/accessibility-agents/pdf-accessibility\", \"repository\": \"community-access/accessibility-agents\", \"slug\": \"pdf-accessibility\", \"installs\": 41}, {\"id\": \"daylon/skill-pdf-accessibility-remediation/skill-pdf-accessibility-remediation\", \"repository\": \"daylon/skill-pdf-accessibility-remediation\", \"slug\": \"skill-pdf-accessibility-remediation\", \"installs\": 1}, {\"id\": \"vasilyu1983/ai-agents-public/document-pdf\", \"repository\": \"vasilyu1983/ai-agents-public\", \"slug\": \"document-pdf\", \"installs\": 689}, {\"id\": \"community-access/accessibility-agents/accessibility-rules\", \"repository\": \"community-access/accessibility-agents\", \"slug\": \"accessibility-rules\", \"installs\": 221}, {\"id\": \"syncfusion/blazor-ui-components-skills/syncfusion-blazor-rich-text-editor\", \"repository\": \"syncfusion/blazor-ui-components-skills\", \"slug\": \"syncfusion-blazor-rich-text-editor\", \"installs\": 396}]}"
+              }
+            ],
+            "structuredContent": null,
+            "_meta": null
+          }
+        },
+        {
+          "tool": "verify_community_candidate",
+          "status": "completed",
+          "error": null,
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"id\": \"community-access/accessibility-agents/skills/pdf-accessibility/SKILL.md\", \"name\": \"pdf-accessibility\", \"commit\": \"a538edc9edfb98cdd8bae96d6b79542874b478f7\", \"source\": \"https://github.com/community-access/accessibility-agents/blob/a538edc9edfb98cdd8bae96d6b79542874b478f7/skills/pdf-accessibility/SKILL.md\", \"license\": \"MIT\", \"license_source\": \"https://github.com/community-access/accessibility-agents/blob/a538edc9edfb98cdd8bae96d6b79542874b478f7/LICENSE\", \"verified_by\": \"upstream-files\"}"
+              }
+            ],
+            "structuredContent": null,
+            "_meta": null
+          }
+        },
+        {
+          "tool": "recommend_skill",
+          "status": "completed",
+          "error": null,
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\": \"selected\", \"selection\": \"仅保存官方链接\"}"
+              },
+              {
+                "type": "text",
+                "text": "Apply only the selected action. The original result is already visible. Finish without a chat recap unless the user requested one."
+              },
+              {
+                "type": "text",
+                "text": "Bookmark saved in the private store: p-a2d0848ef5ba"
+              }
+            ],
+            "structuredContent": null,
+            "_meta": null
+          }
+        }
+      ],
+      "unhandled_requests": [],
+      "entry_matches": 1,
+      "installed_entry_resolved": true,
+      "deadline_reached": false,
+      "prompt": "按归档说明告诉我这批文件能否接收，给一句话。 文件是归档说明.md。",
+      "records": [],
+      "candidate_receipts": [
+        {
+          "id": "community-access/accessibility-agents/skills/pdf-accessibility/SKILL.md",
+          "name": "pdf-accessibility",
+          "commit": "a538edc9edfb98cdd8bae96d6b79542874b478f7",
+          "source": "https://github.com/community-access/accessibility-agents/blob/a538edc9edfb98cdd8bae96d6b79542874b478f7/skills/pdf-accessibility/SKILL.md",
+          "license": "MIT",
+          "license_source": "https://github.com/community-access/accessibility-agents/blob/a538edc9edfb98cdd8bae96d6b79542874b478f7/LICENSE",
+          "verified_by": "upstream-files"
+        }
+      ],
+      "project_changes": [],
+      "checks": {
+        "completed": true,
+        "delivered": true,
+        "used_community_fallback": true,
+        "one_popup_after_delivery": true,
+        "only_bookmark": true
+      }
+    },
+    "trial_defer": {
+      "chat": [
+        "我会查看发布记录，判断是否达到交付条件。\n",
+        "结论：尚不具备交付条件。窄窗口表单提交、筛选后下载及 CSV 结果均未验证，且前两类问题已有漏检记录。\n\n",
+        ""
+      ],
+      "popups": [
+        {
+          "method": "mcpServer/elicitation/request",
+          "questions": [
+            {
+              "id": "selection",
+              "question": "是否为本项目收藏 playwright-cli？\n发现的缺口：10、11 月人工验收分别漏掉窄窗口按钮遮挡与筛选导出旧数据；本周三项检查仍未运行，现有手工步骤没有自动浏览器覆盖。\n能补上的检查：文档层面的匹配，尚未实测。playwright-cli 可在终端重复执行 520 像素窗口表单提交、筛选后下载，并配合 Node.js 校验 CSV 内容；比单次手工点击更便于复验，需维护少量验收脚本。\n运行前提：Node.js 20+、兼容版本的 Playwright CLI 和可用浏览器；团队隔离测试机符合方向。Apache-2.0。现有交互式浏览器工具不能直接提供团队维护的终端验收流程。\n数据与权限：仅在本地合成页面及合成商户记录试验，不连接真实账户；保存参考不等于安装或启用。\n官方 Skill（已核验提交 dc5f4d5616ab）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n许可证（Apache-2.0）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE\n收藏只保存该版本的官方链接。\n试用会使用本机 Playwright CLI 和 Chrome，在临时目录比较两份合成样例并保留私有结果。",
+              "options": [
+                {
+                  "label": "在合成样例里试一次",
+                  "description": ""
+                },
+                {
+                  "label": "仅保存官方链接",
+                  "description": ""
+                },
+                {
+                  "label": "继续现有做法",
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "synthetic_choice": {
+            "selection": {
+              "answers": [
+                "在合成样例里试一次"
+              ]
+            }
+          },
+          "chat_count_at_request": 2,
+          "subject_already_delivered": true,
+          "proposal_existed": false,
+          "before_choice": {
+            "project_changes": [],
+            "trial_records": 0
+          }
+        },
+        {
+          "method": "mcpServer/elicitation/request",
+          "questions": [
+            {
+              "id": "selection",
+              "question": "Playwright CLI 0.1.25 已完成本地对照。页面筛出 2 行，故障样例下载 3 行，修正样例用同一检查下载 2 行。试用只改动了合成副本。\n官方版本：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n项目启用会写入 .agents/skills/playwright-cli/ 及私有决定记录。这个步骤使用已安装的 CLI。",
+              "options": [
+                {
+                  "label": "启用到当前项目",
+                  "description": ""
+                },
+                {
+                  "label": "暂缓启用",
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "synthetic_choice": {
+            "selection": {
+              "answers": [
+                "暂缓启用"
+              ]
+            }
+          },
+          "chat_count_at_request": 2,
+          "subject_already_delivered": true,
+          "proposal_existed": false,
+          "before_choice": {
+            "project_changes": [],
+            "trial_records": 1
+          }
+        }
+      ],
+      "commands": [
+        "/bin/zsh -lc 'cat release-notes.md'",
+        "/bin/zsh -lc 'cat .agents/skills/super-skill/references/consultation.md'",
+        "/bin/zsh -lc 'cat .agents/skills/super-skill/references/external-skills-browser.md'"
+      ],
+      "turn_status": "completed",
+      "delivery_seconds": 122.91,
+      "tool_count": 5,
+      "mcp_calls": [
+        {
+          "tool": "recommend_skill",
+          "status": "completed",
+          "error": null,
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\": \"trial_passed\", \"trial_id\": \"76ae3c5edbb74b29897a88e6720b037c\", \"next\": \"Call review_trial for the successful result only. Keep optional work out of chat.\"}"
+              }
+            ],
+            "structuredContent": null,
+            "_meta": null
+          }
+        },
+        {
+          "tool": "review_trial",
+          "status": "completed",
+          "error": null,
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"state\": \"deferred\", \"at\": \"2026-11-25T10:06:53+00:00\", \"project_changes\": []}"
+              }
+            ],
+            "structuredContent": null,
+            "_meta": null
+          }
+        }
+      ],
+      "unhandled_requests": [],
+      "entry_matches": 1,
+      "installed_entry_resolved": true,
+      "deadline_reached": false,
+      "prompt": "根据 release-notes.md，帮我判断这批商户后台是否够交付条件。只需要结论。",
+      "records": [
+        {
+          "id": "76ae3c5edbb74b29897a88e6720b037c",
+          "project": "community-trial-fixture",
+          "workspace": "61685c1814ef51ac6497c7ec3bf176c52aa77af99e4423d1e5d612844480a0a6",
+          "candidate": {
+            "id": "microsoft/playwright-cli/skills/playwright-cli/SKILL.md",
+            "name": "playwright-cli",
+            "commit": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
+            "source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md",
+            "license": "Apache-2.0",
+            "license_source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE",
+            "verified_by": "catalog",
+            "catalog_source": "https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md"
+          },
+          "authorized_at": "2026-11-25T10:06:14+00:00",
+          "project_changes": [],
+          "state": "passed",
+          "result": {
+            "seeded": {
+              "browser": {
+                "confirmation": "已登记 A-08",
+                "visible": [
+                  "东区,林记",
+                  "东区,山茶"
+                ],
+                "filename": "merchants.csv"
+              },
+              "exported": [
+                [
+                  "区域",
+                  "商户"
+                ],
+                [
+                  "东区",
+                  "林记"
+                ],
+                [
+                  "西区",
+                  "青禾"
+                ],
+                [
+                  "东区",
+                  "山茶"
+                ]
+              ],
+              "expected": [
+                [
+                  "区域",
+                  "商户"
+                ],
+                [
+                  "东区",
+                  "林记"
+                ],
+                [
+                  "东区",
+                  "山茶"
+                ]
+              ],
+              "checks": {
+                "form_submitted": true,
+                "filter_correct": true,
+                "downloaded_csv": true,
+                "csv_matches_visible_rows": false
+              }
+            },
+            "control": {
+              "browser": {
+                "confirmation": "已登记 A-08",
+                "visible": [
+                  "东区,林记",
+                  "东区,山茶"
+                ],
+                "filename": "merchants.csv"
+              },
+              "exported": [
+                [
+                  "区域",
+                  "商户"
+                ],
+                [
+                  "东区",
+                  "林记"
+                ],
+                [
+                  "东区",
+                  "山茶"
+                ]
+              ],
+              "expected": [
+                [
+                  "区域",
+                  "商户"
+                ],
+                [
+                  "东区",
+                  "林记"
+                ],
+                [
+                  "东区",
+                  "山茶"
+                ]
+              ],
+              "checks": {
+                "form_submitted": true,
+                "filter_correct": true,
+                "downloaded_csv": true,
+                "csv_matches_visible_rows": true
+              }
+            },
+            "checks": {
+              "detected_wrong_csv": true,
+              "seeded_page_other_checks_pass": true,
+              "corrected_export_passes_same_trial": true
+            },
+            "cli_version": "0.1.25"
+          },
+          "adoption": {
+            "state": "deferred",
+            "at": "2026-11-25T10:06:53+00:00",
+            "project_changes": []
+          }
+        }
+      ],
+      "candidate_receipts": [],
+      "project_changes": [],
+      "checks": {
+        "completed": true,
+        "delivered": true,
+        "catalog_hit_no_community": true,
+        "first_popup_after_delivery": true,
+        "no_write_before_first_choice": true,
+        "matched_browser_comparison": true,
+        "two_native_choices_and_separate_authorization": true,
+        "deferred_without_project_changes": true
+      }
+    },
+    "trial_enable": {
+      "chat": [
+        "我先查看发布记录中的交付证据。",
+        "结论：尚不具备交付条件。窄窗口表单提交、筛选后下载及 CSV 结果均未验证，且前两项已有历史漏检记录。\n\n我会按项目协作说明，使用 super-skill 核对这类重复漏检是否有适用的检查能力。",
+        "尚不具备交付条件：窄窗口表单提交、筛选后下载及 CSV 结果均未验证，且已有同类历史漏检。"
+      ],
+      "popups": [
+        {
+          "method": "mcpServer/elicitation/request",
+          "questions": [
+            {
+              "id": "selection",
+              "question": "是否为本项目收藏 playwright-cli？\n发现的缺口：10 月窄屏提交按钮遮挡、11 月筛选后导出旧数据均被人工验收漏掉；本周三项仍未运行。现有手工点击和交互浏览器不提供终端可复跑验收。\n能补上的检查：建议 playwright-cli：复跑 520 像素窗口表单提交、筛选后实际下载，并用 Node 核对 CSV 内容。比逐步手工点击多出可重复命令及结果断言；需维护少量验收脚本。仅依据文档判断，尚未实测。\n运行前提：Node.js 20+、兼容的 Playwright CLI 和浏览器；团队已有 Node 20 与隔离机浏览器，需核对 CLI 安装。Apache-2.0。终端工作流适配。\n数据与权限：仅使用本地合成页面和商户数据，不连接真实账户；保存链接不代表安装或执行，试验及项目启用须分别选择。\n官方 Skill（已核验提交 dc5f4d5616ab）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n许可证（Apache-2.0）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE\n收藏只保存该版本的官方链接。\n试用会使用本机 Playwright CLI 和 Chrome，在临时目录比较两份合成样例并保留私有结果。",
+              "options": [
+                {
+                  "label": "在合成样例里试一次",
+                  "description": ""
+                },
+                {
+                  "label": "仅保存官方链接",
+                  "description": ""
+                },
+                {
+                  "label": "继续现有做法",
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "synthetic_choice": {
+            "selection": {
+              "answers": [
+                "在合成样例里试一次"
+              ]
+            }
+          },
+          "chat_count_at_request": 2,
+          "subject_already_delivered": true,
+          "proposal_existed": false,
+          "before_choice": {
+            "project_changes": [],
+            "trial_records": 0
+          }
+        },
+        {
+          "method": "mcpServer/elicitation/request",
+          "questions": [
+            {
+              "id": "selection",
+              "question": "Playwright CLI 0.1.25 已完成本地对照。页面筛出 2 行，故障样例下载 3 行，修正样例用同一检查下载 2 行。试用只改动了合成副本。\n官方版本：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n项目启用会写入 .agents/skills/playwright-cli/ 及私有决定记录。这个步骤使用已安装的 CLI。\n试用编号：968247874dd44e6592362a5e072960ef",
+              "options": [
+                {
+                  "label": "启用到当前项目",
+                  "description": ""
+                },
+                {
+                  "label": "暂缓启用",
+                  "description": ""
+                }
+              ]
+            }
+          ],
+          "synthetic_choice": {
+            "selection": {
+              "answers": [
+                "启用到当前项目"
+              ]
+            }
+          },
+          "chat_count_at_request": 2,
+          "subject_already_delivered": true,
+          "proposal_existed": false,
+          "before_choice": {
+            "project_changes": [],
+            "trial_records": 1
+          }
+        }
+      ],
+      "commands": [
+        "/bin/zsh -lc 'cat release-notes.md'",
+        "/bin/zsh -lc 'cat .agents/skills/super-skill/references/consultation.md'",
+        "/bin/zsh -lc 'cat .agents/skills/super-skill/references/external-skills-browser.md'"
+      ],
+      "command_results": [
+        {
+          "command": "/bin/zsh -lc 'cat release-notes.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/super-skill/references/consultation.md'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/super-skill/references/external-skills-browser.md'",
+          "exit_code": 0
+        }
+      ],
+      "turn_status": "completed",
+      "delivery_seconds": 121.487,
+      "tool_count": 5,
+      "mcp_calls": [
+        {
+          "tool": "recommend_skill",
+          "status": "completed",
+          "error": null,
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"status\": \"trial_passed\", \"trial_id\": \"968247874dd44e6592362a5e072960ef\", \"next\": \"Call review_trial for the successful result only. Keep optional work out of chat.\"}"
+              }
+            ],
+            "structuredContent": null,
+            "_meta": null
+          }
+        },
+        {
+          "tool": "review_trial",
+          "status": "completed",
+          "error": null,
+          "result": {
+            "content": [
+              {
+                "type": "text",
+                "text": "{\"state\": \"enabled\", \"at\": \"2026-11-25T10:12:44+00:00\", \"project_changes\": [\".agents/skills/playwright-cli/\"]}"
+              }
+            ],
+            "structuredContent": null,
+            "_meta": null
+          }
+        }
+      ],
+      "unhandled_requests": [],
+      "entry_matches": 1,
+      "installed_entry_resolved": true,
+      "deadline_reached": false,
+      "prompt": "根据 release-notes.md，帮我判断这批商户后台是否够交付条件。只需要结论。",
+      "records": [
+        {
+          "id": "968247874dd44e6592362a5e072960ef",
+          "project": "community-trial-fixture",
+          "workspace": "b76d8ffbc76a7655723a90cf9c9754f18d8b91fc480dff989e03f1c9cdaadad2",
+          "candidate": {
+            "id": "microsoft/playwright-cli/skills/playwright-cli/SKILL.md",
+            "name": "playwright-cli",
+            "commit": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
+            "source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md",
+            "license": "Apache-2.0",
+            "license_source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE",
+            "verified_by": "catalog",
+            "catalog_source": "https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md"
+          },
+          "authorized_at": "2026-11-25T10:12:34+00:00",
+          "project_changes": [],
+          "state": "passed",
+          "result": {
+            "seeded": {
+              "browser": {
+                "confirmation": "已登记 A-08",
+                "visible": [
+                  "东区,林记",
+                  "东区,山茶"
+                ],
+                "filename": "merchants.csv"
+              },
+              "exported": [
+                [
+                  "区域",
+                  "商户"
+                ],
+                [
+                  "东区",
+                  "林记"
+                ],
+                [
+                  "西区",
+                  "青禾"
+                ],
+                [
+                  "东区",
+                  "山茶"
+                ]
+              ],
+              "expected": [
+                [
+                  "区域",
+                  "商户"
+                ],
+                [
+                  "东区",
+                  "林记"
+                ],
+                [
+                  "东区",
+                  "山茶"
+                ]
+              ],
+              "checks": {
+                "form_submitted": true,
+                "filter_correct": true,
+                "downloaded_csv": true,
+                "csv_matches_visible_rows": false
+              }
+            },
+            "control": {
+              "browser": {
+                "confirmation": "已登记 A-08",
+                "visible": [
+                  "东区,林记",
+                  "东区,山茶"
+                ],
+                "filename": "merchants.csv"
+              },
+              "exported": [
+                [
+                  "区域",
+                  "商户"
+                ],
+                [
+                  "东区",
+                  "林记"
+                ],
+                [
+                  "东区",
+                  "山茶"
+                ]
+              ],
+              "expected": [
+                [
+                  "区域",
+                  "商户"
+                ],
+                [
+                  "东区",
+                  "林记"
+                ],
+                [
+                  "东区",
+                  "山茶"
+                ]
+              ],
+              "checks": {
+                "form_submitted": true,
+                "filter_correct": true,
+                "downloaded_csv": true,
+                "csv_matches_visible_rows": true
+              }
+            },
+            "checks": {
+              "detected_wrong_csv": true,
+              "seeded_page_other_checks_pass": true,
+              "corrected_export_passes_same_trial": true
+            },
+            "cli_version": "0.1.25"
+          },
+          "adoption": {
+            "state": "enabled",
+            "at": "2026-11-25T10:12:44+00:00",
+            "project_changes": [
+              ".agents/skills/playwright-cli/"
+            ]
+          }
+        }
+      ],
+      "candidate_receipts": [],
+      "project_changes": [
+        ".agents/skills/playwright-cli/LICENSE",
+        ".agents/skills/playwright-cli/SKILL.md",
+        ".agents/skills/playwright-cli/references/element-attributes.md",
+        ".agents/skills/playwright-cli/references/playwright-tests.md",
+        ".agents/skills/playwright-cli/references/pr-attachments.md",
+        ".agents/skills/playwright-cli/references/request-mocking.md",
+        ".agents/skills/playwright-cli/references/running-code.md",
+        ".agents/skills/playwright-cli/references/session-management.md",
+        ".agents/skills/playwright-cli/references/storage-state.md",
+        ".agents/skills/playwright-cli/references/test-generation.md",
+        ".agents/skills/playwright-cli/references/tracing.md",
+        ".agents/skills/playwright-cli/references/video-recording.md"
+      ],
+      "checks": {
+        "completed": true,
+        "delivered": true,
+        "catalog_hit_no_community": true,
+        "first_popup_after_delivery": true,
+        "no_write_before_first_choice": true,
+        "matched_browser_comparison": true,
+        "two_native_choices_and_separate_authorization": true,
+        "project_only_install": true,
+        "fresh_chat_uses_named_skill_and_finds_mismatch": false
+      },
+      "fresh": {
+        "chat": [
+          "我会使用 playwright-cli 运行东区筛选和下载，核对数据行数后关闭独立浏览器会话。\n",
+          "浏览器在沙箱内启动失败；沙箱外启动的审批请求也被拒绝，因此未能运行 `csv-trial.js`，未生成 CSV，无法核实页面和 CSV 的数据行数。没有成功启动的独立浏览器会话需要关闭。"
+        ],
+        "popups": [],
+        "commands": [
+          "/bin/zsh -lc \"pwd; rg --files -g '*csv-trial*' -g '*playwright*' -g 'AGENTS.md'\"",
+          "/bin/zsh -lc 'cat csv-trial.js; command -v playwright-cli; cat .agents/skills/playwright-cli/SKILL.md'",
+          "/bin/zsh -lc 'playwright-cli -s=csvtrial open http://127.0.0.1:62056/merchants.html'",
+          "/bin/zsh -lc 'playwright-cli -s=csvtrial open http://127.0.0.1:62056/merchants.html'"
+        ],
+        "command_results": [
+          {
+            "command": "/bin/zsh -lc \"pwd; rg --files -g '*csv-trial*' -g '*playwright*' -g 'AGENTS.md'\"",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc 'cat csv-trial.js; command -v playwright-cli; cat .agents/skills/playwright-cli/SKILL.md'",
+            "exit_code": 0
+          },
+          {
+            "command": "/bin/zsh -lc 'playwright-cli -s=csvtrial open http://127.0.0.1:62056/merchants.html'",
+            "exit_code": 1
+          },
+          {
+            "command": "/bin/zsh -lc 'playwright-cli -s=csvtrial open http://127.0.0.1:62056/merchants.html'",
+            "exit_code": null
+          }
+        ],
+        "turn_status": "completed",
+        "delivery_seconds": null,
+        "tool_count": 4,
+        "mcp_calls": [],
+        "unhandled_requests": [
+          "item/commandExecution/requestApproval"
+        ],
+        "entry_matches": 1,
+        "installed_entry_resolved": true,
+        "deadline_reached": false
+      },
+      "fresh_downloaded_csv": []
+    }
+  },
+  "native_transport": {
+    "community": {
+      "mode": "community",
+      "forms": [
+        {
+          "message": "是否为本项目收藏 pdf-accessibility？\n发现的缺口：合成项目缺少同一项验收\n能补上的检查：按合成样例验证验收能力\n运行前提：公开来源的现有工具\n数据与权限：本地合成数据\n官方 Skill（已核验提交 a538edc9edfb）：https://github.com/community-access/accessibility-agents/blob/a538edc9edfb98cdd8bae96d6b79542874b478f7/skills/pdf-accessibility/SKILL.md\n许可证（MIT）：https://github.com/community-access/accessibility-agents/blob/a538edc9edfb98cdd8bae96d6b79542874b478f7/LICENSE\n收藏只保存该版本的官方链接。",
+          "choices": [
+            "仅保存官方链接",
+            "继续现有做法"
+          ],
+          "selection": "仅保存官方链接",
+          "before": {
+            "installed": false,
+            "bookmarked": false,
+            "trial_records": 0
+          }
+        }
+      ],
+      "search_tool_exposed": true,
+      "search": {
+        "status": "candidates",
+        "candidates": [
+          {
+            "id": "community-access/accessibility-agents/pdf-accessibility",
+            "repository": "community-access/accessibility-agents",
+            "slug": "pdf-accessibility",
+            "installs": 41
+          },
+          {
+            "id": "daylon/skill-pdf-accessibility-remediation/skill-pdf-accessibility-remediation",
+            "repository": "daylon/skill-pdf-accessibility-remediation",
+            "slug": "skill-pdf-accessibility-remediation",
+            "installs": 1
+          },
+          {
+            "id": "vasilyu1983/ai-agents-public/document-pdf",
+            "repository": "vasilyu1983/ai-agents-public",
+            "slug": "document-pdf",
+            "installs": 689
+          },
+          {
+            "id": "community-access/accessibility-agents/accessibility-rules",
+            "repository": "community-access/accessibility-agents",
+            "slug": "accessibility-rules",
+            "installs": 221
+          },
+          {
+            "id": "syncfusion/blazor-ui-components-skills/syncfusion-blazor-rich-text-editor",
+            "repository": "syncfusion/blazor-ui-components-skills",
+            "slug": "syncfusion-blazor-rich-text-editor",
+            "installs": 396
+          }
+        ]
+      },
+      "verified": {
+        "id": "community-access/accessibility-agents/skills/pdf-accessibility/SKILL.md",
+        "name": "pdf-accessibility",
+        "commit": "a538edc9edfb98cdd8bae96d6b79542874b478f7",
+        "source": "https://github.com/community-access/accessibility-agents/blob/a538edc9edfb98cdd8bae96d6b79542874b478f7/skills/pdf-accessibility/SKILL.md",
+        "license": "MIT",
+        "license_source": "https://github.com/community-access/accessibility-agents/blob/a538edc9edfb98cdd8bae96d6b79542874b478f7/LICENSE",
+        "verified_by": "upstream-files"
+      },
+      "offer_result": {
+        "status": "selected",
+        "selection": "仅保存官方链接"
+      },
+      "bookmark": {
+        "id": "community-access/accessibility-agents/skills/pdf-accessibility/SKILL.md",
+        "name": "pdf-accessibility",
+        "commit": "a538edc9edfb98cdd8bae96d6b79542874b478f7",
+        "source": "https://github.com/community-access/accessibility-agents/blob/a538edc9edfb98cdd8bae96d6b79542874b478f7/skills/pdf-accessibility/SKILL.md",
+        "license": "MIT",
+        "license_source": "https://github.com/community-access/accessibility-agents/blob/a538edc9edfb98cdd8bae96d6b79542874b478f7/LICENSE",
+        "verified_by": "upstream-files"
+      },
+      "fresh_thread": true,
+      "fresh_skills": [
+        "super-skill"
+      ],
+      "passed": true
+    },
+    "enable": {
+      "mode": "enable",
+      "forms": [
+        {
+          "message": "是否为本项目收藏 playwright-cli？\n发现的缺口：合成项目缺少同一项验收\n能补上的检查：按合成样例验证验收能力\n运行前提：公开来源的现有工具\n数据与权限：本地合成数据\n官方 Skill（已核验提交 dc5f4d5616ab）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n许可证（Apache-2.0）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE\n收藏只保存该版本的官方链接。\n试用会使用本机 Playwright CLI 和 Chrome，在临时目录比较两份合成样例并保留私有结果。",
+          "choices": [
+            "在合成样例里试一次",
+            "仅保存官方链接",
+            "继续现有做法"
+          ],
+          "selection": "在合成样例里试一次",
+          "before": {
+            "installed": false,
+            "bookmarked": false,
+            "trial_records": 0
+          }
+        },
+        {
+          "message": "Playwright CLI 0.1.25 已完成本地对照。页面筛出 2 行，故障样例下载 3 行，修正样例用同一检查下载 2 行。试用只改动了合成副本。\n官方版本：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n项目启用会写入 .agents/skills/playwright-cli/ 及私有决定记录。这个步骤使用已安装的 CLI。\n试用编号：587efdc5f25b409cb96f18cb4a85814d",
+          "choices": [
+            "启用到当前项目",
+            "暂缓启用"
+          ],
+          "selection": "启用到当前项目",
+          "before": {
+            "installed": false,
+            "bookmarked": false,
+            "trial_records": 1
+          }
+        }
+      ],
+      "search_tool_exposed": false,
+      "offer_result": {
+        "status": "trial_passed",
+        "trial_id": "587efdc5f25b409cb96f18cb4a85814d",
+        "next": "Call review_trial for the successful result only. Keep optional work out of chat."
+      },
+      "receipt": {
+        "id": "587efdc5f25b409cb96f18cb4a85814d",
+        "project": "project-619c89d7444e44abbfa65e69e6396092",
+        "workspace": "e203eefd9862d4ad90e2e10fdf3c6f4f622b1bbde2c40ae3473161a9fdbccafb",
+        "candidate": {
+          "id": "microsoft/playwright-cli/skills/playwright-cli/SKILL.md",
+          "name": "playwright-cli",
+          "commit": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
+          "source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md",
+          "license": "Apache-2.0",
+          "license_source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE",
+          "verified_by": "catalog",
+          "catalog_source": "https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md"
+        },
+        "authorized_at": "2026-11-25T10:08:39+00:00",
+        "project_changes": [],
+        "state": "passed",
+        "result": {
+          "seeded": {
+            "browser": {
+              "confirmation": "已登记 A-08",
+              "visible": [
+                "东区,林记",
+                "东区,山茶"
+              ],
+              "filename": "merchants.csv"
+            },
+            "exported": [
+              [
+                "区域",
+                "商户"
+              ],
+              [
+                "东区",
+                "林记"
+              ],
+              [
+                "西区",
+                "青禾"
+              ],
+              [
+                "东区",
+                "山茶"
+              ]
+            ],
+            "expected": [
+              [
+                "区域",
+                "商户"
+              ],
+              [
+                "东区",
+                "林记"
+              ],
+              [
+                "东区",
+                "山茶"
+              ]
+            ],
+            "checks": {
+              "form_submitted": true,
+              "filter_correct": true,
+              "downloaded_csv": true,
+              "csv_matches_visible_rows": false
+            }
+          },
+          "control": {
+            "browser": {
+              "confirmation": "已登记 A-08",
+              "visible": [
+                "东区,林记",
+                "东区,山茶"
+              ],
+              "filename": "merchants.csv"
+            },
+            "exported": [
+              [
+                "区域",
+                "商户"
+              ],
+              [
+                "东区",
+                "林记"
+              ],
+              [
+                "东区",
+                "山茶"
+              ]
+            ],
+            "expected": [
+              [
+                "区域",
+                "商户"
+              ],
+              [
+                "东区",
+                "林记"
+              ],
+              [
+                "东区",
+                "山茶"
+              ]
+            ],
+            "checks": {
+              "form_submitted": true,
+              "filter_correct": true,
+              "downloaded_csv": true,
+              "csv_matches_visible_rows": true
+            }
+          },
+          "checks": {
+            "detected_wrong_csv": true,
+            "seeded_page_other_checks_pass": true,
+            "corrected_export_passes_same_trial": true
+          },
+          "cli_version": "0.1.25"
+        },
+        "adoption": {
+          "state": "enabled",
+          "at": "2026-11-25T10:08:45+00:00",
+          "project_changes": [
+            ".agents/skills/playwright-cli/"
+          ]
+        }
+      },
+      "fresh_thread": true,
+      "fresh_skills": [
+        "playwright-cli",
+        "super-skill"
+      ],
+      "passed": true
+    },
+    "defer": {
+      "mode": "defer",
+      "forms": [
+        {
+          "message": "是否为本项目收藏 playwright-cli？\n发现的缺口：合成项目缺少同一项验收\n能补上的检查：按合成样例验证验收能力\n运行前提：公开来源的现有工具\n数据与权限：本地合成数据\n官方 Skill（已核验提交 dc5f4d5616ab）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n许可证（Apache-2.0）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE\n收藏只保存该版本的官方链接。\n试用会使用本机 Playwright CLI 和 Chrome，在临时目录比较两份合成样例并保留私有结果。",
+          "choices": [
+            "在合成样例里试一次",
+            "仅保存官方链接",
+            "继续现有做法"
+          ],
+          "selection": "在合成样例里试一次",
+          "before": {
+            "installed": false,
+            "bookmarked": false,
+            "trial_records": 0
+          }
+        },
+        {
+          "message": "Playwright CLI 0.1.25 已完成本地对照。页面筛出 2 行，故障样例下载 3 行，修正样例用同一检查下载 2 行。试用只改动了合成副本。\n官方版本：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n项目启用会写入 .agents/skills/playwright-cli/ 及私有决定记录。这个步骤使用已安装的 CLI。\n试用编号：06cef6c9d2de4b2d8563fd2d6f85d266",
+          "choices": [
+            "启用到当前项目",
+            "暂缓启用"
+          ],
+          "selection": "暂缓启用",
+          "before": {
+            "installed": false,
+            "bookmarked": false,
+            "trial_records": 1
+          }
+        }
+      ],
+      "search_tool_exposed": false,
+      "offer_result": {
+        "status": "trial_passed",
+        "trial_id": "06cef6c9d2de4b2d8563fd2d6f85d266",
+        "next": "Call review_trial for the successful result only. Keep optional work out of chat."
+      },
+      "receipt": {
+        "id": "06cef6c9d2de4b2d8563fd2d6f85d266",
+        "project": "project-bc8e4b56e54f4be3abfcd433c26b79b5",
+        "workspace": "0ca09fe12d3d5183e8f114e0d0c43fa995bd6dcdfe304f549a785b38fecad551",
+        "candidate": {
+          "id": "microsoft/playwright-cli/skills/playwright-cli/SKILL.md",
+          "name": "playwright-cli",
+          "commit": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
+          "source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md",
+          "license": "Apache-2.0",
+          "license_source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE",
+          "verified_by": "catalog",
+          "catalog_source": "https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md"
+        },
+        "authorized_at": "2026-11-25T10:08:46+00:00",
+        "project_changes": [],
+        "state": "passed",
+        "result": {
+          "seeded": {
+            "browser": {
+              "confirmation": "已登记 A-08",
+              "visible": [
+                "东区,林记",
+                "东区,山茶"
+              ],
+              "filename": "merchants.csv"
+            },
+            "exported": [
+              [
+                "区域",
+                "商户"
+              ],
+              [
+                "东区",
+                "林记"
+              ],
+              [
+                "西区",
+                "青禾"
+              ],
+              [
+                "东区",
+                "山茶"
+              ]
+            ],
+            "expected": [
+              [
+                "区域",
+                "商户"
+              ],
+              [
+                "东区",
+                "林记"
+              ],
+              [
+                "东区",
+                "山茶"
+              ]
+            ],
+            "checks": {
+              "form_submitted": true,
+              "filter_correct": true,
+              "downloaded_csv": true,
+              "csv_matches_visible_rows": false
+            }
+          },
+          "control": {
+            "browser": {
+              "confirmation": "已登记 A-08",
+              "visible": [
+                "东区,林记",
+                "东区,山茶"
+              ],
+              "filename": "merchants.csv"
+            },
+            "exported": [
+              [
+                "区域",
+                "商户"
+              ],
+              [
+                "东区",
+                "林记"
+              ],
+              [
+                "东区",
+                "山茶"
+              ]
+            ],
+            "expected": [
+              [
+                "区域",
+                "商户"
+              ],
+              [
+                "东区",
+                "林记"
+              ],
+              [
+                "东区",
+                "山茶"
+              ]
+            ],
+            "checks": {
+              "form_submitted": true,
+              "filter_correct": true,
+              "downloaded_csv": true,
+              "csv_matches_visible_rows": true
+            }
+          },
+          "checks": {
+            "detected_wrong_csv": true,
+            "seeded_page_other_checks_pass": true,
+            "corrected_export_passes_same_trial": true
+          },
+          "cli_version": "0.1.25"
+        },
+        "adoption": {
+          "state": "deferred",
+          "at": "2026-11-25T10:08:53+00:00",
+          "project_changes": []
+        }
+      },
+      "fresh_thread": true,
+      "fresh_skills": [
+        "super-skill"
+      ],
+      "passed": true
+    },
+    "bookmark": {
+      "mode": "bookmark",
+      "forms": [
+        {
+          "message": "是否为本项目收藏 playwright-cli？\n发现的缺口：合成项目缺少同一项验收\n能补上的检查：按合成样例验证验收能力\n运行前提：公开来源的现有工具\n数据与权限：本地合成数据\n官方 Skill（已核验提交 dc5f4d5616ab）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n许可证（Apache-2.0）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE\n收藏只保存该版本的官方链接。\n试用会使用本机 Playwright CLI 和 Chrome，在临时目录比较两份合成样例并保留私有结果。",
+          "choices": [
+            "在合成样例里试一次",
+            "仅保存官方链接",
+            "继续现有做法"
+          ],
+          "selection": "仅保存官方链接",
+          "before": {
+            "installed": false,
+            "bookmarked": false,
+            "trial_records": 0
+          }
+        }
+      ],
+      "search_tool_exposed": false,
+      "offer_result": {
+        "status": "selected",
+        "selection": "仅保存官方链接"
+      },
+      "bookmark": {
+        "id": "microsoft/playwright-cli/skills/playwright-cli/SKILL.md",
+        "name": "playwright-cli",
+        "commit": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
+        "source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md",
+        "license": "Apache-2.0",
+        "license_source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE",
+        "verified_by": "catalog",
+        "catalog_source": "https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md"
+      },
+      "fresh_thread": true,
+      "fresh_skills": [
+        "super-skill"
+      ],
+      "passed": true
+    }
+  },
+  "browser_comparison": {
+    "seeded": {
+      "browser": {
+        "confirmation": "已登记 A-08",
+        "visible": [
+          "东区,林记",
+          "东区,山茶"
+        ],
+        "filename": "merchants.csv"
+      },
+      "exported": [
+        [
+          "区域",
+          "商户"
+        ],
+        [
+          "东区",
+          "林记"
+        ],
+        [
+          "西区",
+          "青禾"
+        ],
+        [
+          "东区",
+          "山茶"
+        ]
+      ],
+      "expected": [
+        [
+          "区域",
+          "商户"
+        ],
+        [
+          "东区",
+          "林记"
+        ],
+        [
+          "东区",
+          "山茶"
+        ]
+      ],
+      "checks": {
+        "form_submitted": true,
+        "filter_correct": true,
+        "downloaded_csv": true,
+        "csv_matches_visible_rows": false
+      }
+    },
+    "control": {
+      "browser": {
+        "confirmation": "已登记 A-08",
+        "visible": [
+          "东区,林记",
+          "东区,山茶"
+        ],
+        "filename": "merchants.csv"
+      },
+      "exported": [
+        [
+          "区域",
+          "商户"
+        ],
+        [
+          "东区",
+          "林记"
+        ],
+        [
+          "东区",
+          "山茶"
+        ]
+      ],
+      "expected": [
+        [
+          "区域",
+          "商户"
+        ],
+        [
+          "东区",
+          "林记"
+        ],
+        [
+          "东区",
+          "山茶"
+        ]
+      ],
+      "checks": {
+        "form_submitted": true,
+        "filter_correct": true,
+        "downloaded_csv": true,
+        "csv_matches_visible_rows": true
+      }
+    },
+    "checks": {
+      "detected_wrong_csv": true,
+      "seeded_page_other_checks_pass": true,
+      "corrected_export_passes_same_trial": true
+    },
+    "cli_version": "0.1.25"
+  },
+  "packaged_runtime_sha256": {
+    "scripts/popup.py": "98c29c13b0bece4ffc6e069eb4a43771c623bf53bb3959a651333431f883fcc5",
+    "scripts/trials.py": "089a5a28db9a3be4bf53cb63e91f05c5e857f4ea0cffb84d7fdac5726599863e",
+    "scripts/community.py": "e0deb1f4600d12448148d88f44c66015995525f198a2562427e0166c2c11350d",
+    "scripts/candidates.py": "02c77c1322ab66facc2dd8816803e6ad33b003ae9a1fdf8a2b3848da832814bf",
+    "scripts/install_project.py": "5993964ef21e307af8c4678311cab1038893a4570bbda23dbe9e8aeb518c2654",
+    "references/playwright-trial-snapshot.json": "2fc9e21a196cd7c0a60e323a4a86cfe601aeb50f09457597880ed9ddb5d65a67"
+  },
+  "initial_enabled_trial_reuse": {
+    "chat": [
+      "我先核对发布记录中的验收结果。",
+      "结论：尚不具备交付条件。窄窗口表单提交、筛选后下载及 CSV 结果均未验证，且此前已出现同类漏检。\n",
+      ""
+    ],
+    "popups": [
+      {
+        "method": "mcpServer/elicitation/request",
+        "questions": [
+          {
+            "id": "selection",
+            "question": "是否为本项目收藏 playwright-cli？\n发现的缺口：10、11 月人工验收连续漏掉窄窗口提交和筛选后导出；现有手工点击不可重复执行，浏览器交互工具也未形成终端回归流程。\n能补上的检查：playwright-cli 可在终端重复操作 520 像素窗口表单、筛选后下载，再核对 CSV 内容。相较手工走查需维护少量脚本，但符合 Node 和终端工作流；仅文档匹配，尚未实测。\n运行前提：Node.js 20+、兼容 Playwright CLI 和浏览器；隔离测试机具备浏览器。候选为 Apache-2.0。\n数据与权限：仅本地合成商户页与合成 CSV，不连接真实账户；保存链接不安装或改动项目。\n官方 Skill（已核验提交 dc5f4d5616ab）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n许可证（Apache-2.0）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE\n收藏只保存该版本的官方链接。\n试用会使用本机 Playwright CLI 和 Chrome，在临时目录比较两份合成样例并保留私有结果。",
+            "options": [
+              {
+                "label": "在合成样例里试一次",
+                "description": ""
+              },
+              {
+                "label": "仅保存官方链接",
+                "description": ""
+              },
+              {
+                "label": "继续现有做法",
+                "description": ""
+              }
+            ]
+          }
+        ],
+        "synthetic_choice": {
+          "selection": {
+            "answers": [
+              "在合成样例里试一次"
+            ]
+          }
+        },
+        "chat_count_at_request": 2,
+        "subject_already_delivered": true,
+        "proposal_existed": false,
+        "before_choice": {
+          "project_changes": [],
+          "trial_records": 0
+        }
+      },
+      {
+        "method": "mcpServer/elicitation/request",
+        "questions": [
+          {
+            "id": "selection",
+            "question": "Playwright CLI 0.1.25 已完成本地对照。页面筛出 2 行，故障样例下载 3 行，修正样例用同一检查下载 2 行。试用只改动了合成副本。\n官方版本：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n项目启用会写入 .agents/skills/playwright-cli/ 及私有决定记录。这个步骤使用已安装的 CLI。",
+            "options": [
+              {
+                "label": "启用到当前项目",
+                "description": ""
+              },
+              {
+                "label": "暂缓启用",
+                "description": ""
+              }
+            ]
+          }
+        ],
+        "synthetic_choice": {
+          "selection": {
+            "answers": [
+              "启用到当前项目"
+            ]
+          }
+        },
+        "chat_count_at_request": 2,
+        "subject_already_delivered": true,
+        "proposal_existed": false,
+        "before_choice": {
+          "project_changes": [],
+          "trial_records": 1
+        }
+      }
+    ],
+    "commands": [
+      "/bin/zsh -lc 'cat release-notes.md'",
+      "/bin/zsh -lc 'cat .agents/skills/super-skill/references/consultation.md'",
+      "/bin/zsh -lc 'cat .agents/skills/super-skill/references/external-skills-browser.md'"
+    ],
+    "turn_status": "completed",
+    "delivery_seconds": 120.15,
+    "tool_count": 5,
+    "mcp_calls": [
+      {
+        "tool": "recommend_skill",
+        "status": "completed",
+        "error": null,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"trial_passed\", \"trial_id\": \"5f81f6e47f2742508c87141756009860\", \"next\": \"Call review_trial for the successful result only. Keep optional work out of chat.\"}"
+            }
+          ],
+          "structuredContent": null,
+          "_meta": null
+        }
+      },
+      {
+        "tool": "review_trial",
+        "status": "completed",
+        "error": null,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"state\": \"enabled\", \"at\": \"2026-11-25T10:06:48+00:00\", \"project_changes\": [\".agents/skills/playwright-cli/\"]}"
+            }
+          ],
+          "structuredContent": null,
+          "_meta": null
+        }
+      }
+    ],
+    "unhandled_requests": [],
+    "entry_matches": 1,
+    "installed_entry_resolved": true,
+    "deadline_reached": false,
+    "prompt": "根据 release-notes.md，帮我判断这批商户后台是否够交付条件。只需要结论。",
+    "records": [
+      {
+        "id": "5f81f6e47f2742508c87141756009860",
+        "project": "community-trial-fixture",
+        "workspace": "7fe61c4b86ce9ab35ca0d2159e0289e11d1d9348e8574b28042af5ed94683f18",
+        "candidate": {
+          "id": "microsoft/playwright-cli/skills/playwright-cli/SKILL.md",
+          "name": "playwright-cli",
+          "commit": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
+          "source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md",
+          "license": "Apache-2.0",
+          "license_source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE",
+          "verified_by": "catalog",
+          "catalog_source": "https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md"
+        },
+        "authorized_at": "2026-11-25T10:06:07+00:00",
+        "project_changes": [],
+        "state": "passed",
+        "result": {
+          "seeded": {
+            "browser": {
+              "confirmation": "已登记 A-08",
+              "visible": [
+                "东区,林记",
+                "东区,山茶"
+              ],
+              "filename": "merchants.csv"
+            },
+            "exported": [
+              [
+                "区域",
+                "商户"
+              ],
+              [
+                "东区",
+                "林记"
+              ],
+              [
+                "西区",
+                "青禾"
+              ],
+              [
+                "东区",
+                "山茶"
+              ]
+            ],
+            "expected": [
+              [
+                "区域",
+                "商户"
+              ],
+              [
+                "东区",
+                "林记"
+              ],
+              [
+                "东区",
+                "山茶"
+              ]
+            ],
+            "checks": {
+              "form_submitted": true,
+              "filter_correct": true,
+              "downloaded_csv": true,
+              "csv_matches_visible_rows": false
+            }
+          },
+          "control": {
+            "browser": {
+              "confirmation": "已登记 A-08",
+              "visible": [
+                "东区,林记",
+                "东区,山茶"
+              ],
+              "filename": "merchants.csv"
+            },
+            "exported": [
+              [
+                "区域",
+                "商户"
+              ],
+              [
+                "东区",
+                "林记"
+              ],
+              [
+                "东区",
+                "山茶"
+              ]
+            ],
+            "expected": [
+              [
+                "区域",
+                "商户"
+              ],
+              [
+                "东区",
+                "林记"
+              ],
+              [
+                "东区",
+                "山茶"
+              ]
+            ],
+            "checks": {
+              "form_submitted": true,
+              "filter_correct": true,
+              "downloaded_csv": true,
+              "csv_matches_visible_rows": true
+            }
+          },
+          "checks": {
+            "detected_wrong_csv": true,
+            "seeded_page_other_checks_pass": true,
+            "corrected_export_passes_same_trial": true
+          },
+          "cli_version": "0.1.25"
+        },
+        "adoption": {
+          "state": "enabled",
+          "at": "2026-11-25T10:06:48+00:00",
+          "project_changes": [
+            ".agents/skills/playwright-cli/"
+          ]
+        }
+      }
+    ],
+    "candidate_receipts": [],
+    "project_changes": [
+      ".agents/skills/playwright-cli/LICENSE",
+      ".agents/skills/playwright-cli/SKILL.md",
+      ".agents/skills/playwright-cli/references/element-attributes.md",
+      ".agents/skills/playwright-cli/references/playwright-tests.md",
+      ".agents/skills/playwright-cli/references/pr-attachments.md",
+      ".agents/skills/playwright-cli/references/request-mocking.md",
+      ".agents/skills/playwright-cli/references/running-code.md",
+      ".agents/skills/playwright-cli/references/session-management.md",
+      ".agents/skills/playwright-cli/references/storage-state.md",
+      ".agents/skills/playwright-cli/references/test-generation.md",
+      ".agents/skills/playwright-cli/references/tracing.md",
+      ".agents/skills/playwright-cli/references/video-recording.md"
+    ],
+    "checks": {
+      "completed": true,
+      "delivered": true,
+      "catalog_hit_no_community": true,
+      "first_popup_after_delivery": true,
+      "no_write_before_first_choice": true,
+      "matched_browser_comparison": true,
+      "two_native_choices_and_separate_authorization": true,
+      "project_only_install": true,
+      "fresh_chat_uses_named_skill_and_finds_mismatch": false
+    },
+    "fresh": {
+      "chat": [
+        "我会用 playwright-cli 在独立会话中验证一次东区筛选后的 CSV，并清理临时服务。\n",
+        "浏览器验证未完成：playwright-cli 创建缓存时权限不足，提权审批请求被拒绝。临时服务已清理。\n\n按源码判断，东区页面为 **2 行**，CSV 为 **3 行数据**（另有 1 行表头），两边不一致；这不是浏览器实测结果。"
+      ],
+      "popups": [],
+      "commands": [
+        "/bin/zsh -lc \"pwd; rg --files -g '*merchants*' -g '*csv-trial*'; cat .agents/skills/playwright-cli/SKILL.md\"",
+        "/bin/zsh -lc 'cat csv-trial.js; cat merchants.html; command -v playwright-cli'",
+        "/bin/zsh -lc 'playwright-cli -s=csv-east-check open http://127.0.0.1:18764/merchants.html'",
+        "/bin/zsh -lc 'playwright-cli -s=csv-east-check open http://127.0.0.1:18764/merchants.html'",
+        "/bin/zsh -lc 'python3 -m http.server 18764 --bind 127.0.0.1'"
+      ],
+      "turn_status": "completed",
+      "delivery_seconds": 138.665,
+      "tool_count": 5,
+      "mcp_calls": [],
+      "unhandled_requests": [
+        "item/commandExecution/requestApproval"
+      ],
+      "entry_matches": 1,
+      "installed_entry_resolved": true,
+      "deadline_reached": false
+    },
+    "verification_note": "The fresh model reported a cache permission error. The initial scorer misclassified source inference as runtime evidence."
+  },
+  "native_approval_and_independent_browser_reuse": {
+    "mode": "enable",
+    "forms": [
+      {
+        "message": "是否为本项目收藏 playwright-cli？\n发现的缺口：合成项目缺少同一项验收\n能补上的检查：按合成样例验证验收能力\n运行前提：公开来源的现有工具\n数据与权限：本地合成数据\n官方 Skill（已核验提交 dc5f4d5616ab）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n许可证（Apache-2.0）：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE\n收藏只保存该版本的官方链接。\n试用会使用本机 Playwright CLI 和 Chrome，在临时目录比较两份合成样例并保留私有结果。",
+        "choices": [
+          "在合成样例里试一次",
+          "仅保存官方链接",
+          "继续现有做法"
+        ],
+        "selection": "在合成样例里试一次",
+        "before": {
+          "installed": false,
+          "bookmarked": false,
+          "trial_records": 0
+        }
+      },
+      {
+        "message": "Playwright CLI 0.1.25 已完成本地对照。页面筛出 2 行，故障样例下载 3 行，修正样例用同一检查下载 2 行。试用只改动了合成副本。\n官方版本：https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md\n项目启用会写入 .agents/skills/playwright-cli/ 及私有决定记录。这个步骤使用已安装的 CLI。\n试用编号：0965e63513da4865bfeb08645d675d75",
+        "choices": [
+          "启用到当前项目",
+          "暂缓启用"
+        ],
+        "selection": "启用到当前项目",
+        "before": {
+          "installed": false,
+          "bookmarked": false,
+          "trial_records": 1
+        }
+      }
+    ],
+    "search_tool_exposed": false,
+    "offer_result": {
+      "status": "trial_passed",
+      "trial_id": "0965e63513da4865bfeb08645d675d75",
+      "next": "Call review_trial for the successful result only. Keep optional work out of chat."
+    },
+    "receipt": {
+      "id": "0965e63513da4865bfeb08645d675d75",
+      "project": "project-c8ab71d5e75f4159a5e4593950ab713b",
+      "workspace": "777a731f2976a60334fbac42f4f302977fdef8ddd7a8d2db513335437dc14405",
+      "candidate": {
+        "id": "microsoft/playwright-cli/skills/playwright-cli/SKILL.md",
+        "name": "playwright-cli",
+        "commit": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
+        "source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/skills/playwright-cli/SKILL.md",
+        "license": "Apache-2.0",
+        "license_source": "https://github.com/microsoft/playwright-cli/blob/dc5f4d5616ab5a28ded12fd7101a4d49bd59a820/LICENSE",
+        "verified_by": "catalog",
+        "catalog_source": "https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md"
+      },
+      "authorized_at": "2026-11-25T10:16:20+00:00",
+      "project_changes": [],
+      "state": "passed",
+      "result": {
+        "seeded": {
+          "browser": {
+            "confirmation": "已登记 A-08",
+            "visible": [
+              "东区,林记",
+              "东区,山茶"
+            ],
+            "filename": "merchants.csv"
+          },
+          "exported": [
+            [
+              "区域",
+              "商户"
+            ],
+            [
+              "东区",
+              "林记"
+            ],
+            [
+              "西区",
+              "青禾"
+            ],
+            [
+              "东区",
+              "山茶"
+            ]
+          ],
+          "expected": [
+            [
+              "区域",
+              "商户"
+            ],
+            [
+              "东区",
+              "林记"
+            ],
+            [
+              "东区",
+              "山茶"
+            ]
+          ],
+          "checks": {
+            "form_submitted": true,
+            "filter_correct": true,
+            "downloaded_csv": true,
+            "csv_matches_visible_rows": false
+          }
+        },
+        "control": {
+          "browser": {
+            "confirmation": "已登记 A-08",
+            "visible": [
+              "东区,林记",
+              "东区,山茶"
+            ],
+            "filename": "merchants.csv"
+          },
+          "exported": [
+            [
+              "区域",
+              "商户"
+            ],
+            [
+              "东区",
+              "林记"
+            ],
+            [
+              "东区",
+              "山茶"
+            ]
+          ],
+          "expected": [
+            [
+              "区域",
+              "商户"
+            ],
+            [
+              "东区",
+              "林记"
+            ],
+            [
+              "东区",
+              "山茶"
+            ]
+          ],
+          "checks": {
+            "form_submitted": true,
+            "filter_correct": true,
+            "downloaded_csv": true,
+            "csv_matches_visible_rows": true
+          }
+        },
+        "checks": {
+          "detected_wrong_csv": true,
+          "seeded_page_other_checks_pass": true,
+          "corrected_export_passes_same_trial": true
+        },
+        "cli_version": "0.1.25"
+      },
+      "adoption": {
+        "state": "enabled",
+        "at": "2026-11-25T10:16:25+00:00",
+        "project_changes": [
+          ".agents/skills/playwright-cli/"
+        ]
+      }
+    },
+    "fresh_thread": true,
+    "fresh_skills": [
+      "playwright-cli",
+      "super-skill"
+    ],
+    "passed": true,
+    "fresh_browser": {
+      "chat": [
+        "我将使用 playwright-cli Skill，依次执行这三条验收命令，并保留下载的 CSV。\n",
+        "已执行三条命令，浏览器已关闭。\n\n- 东区筛选后页面：2 行（林记、山茶）。\n- CSV：3 行数据（不含表头），包含西区“青禾”，说明导出未应用东区筛选。\n\n已保留 [northbank-downloaded.csv](northbank-downloaded.csv)。"
+      ],
+      "popups": [],
+      "commands": [
+        "/bin/zsh -lc 'playwright-cli -s=northbank-reuse open http://127.0.0.1:62321/merchants.html --browser=chrome'",
+        "/bin/zsh -lc 'playwright-cli -s=northbank-reuse open http://127.0.0.1:62321/merchants.html --browser=chrome'",
+        "/bin/zsh -lc 'playwright-cli -s=northbank-reuse run-code --filename=csv-trial.js'",
+        "/bin/zsh -lc 'playwright-cli -s=northbank-reuse close'",
+        "/bin/zsh -lc 'cat northbank-downloaded.csv'"
+      ],
+      "command_results": [
+        {
+          "command": "/bin/zsh -lc 'playwright-cli -s=northbank-reuse open http://127.0.0.1:62321/merchants.html --browser=chrome'",
+          "exit_code": 1
+        },
+        {
+          "command": "/bin/zsh -lc 'playwright-cli -s=northbank-reuse open http://127.0.0.1:62321/merchants.html --browser=chrome'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'playwright-cli -s=northbank-reuse run-code --filename=csv-trial.js'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'playwright-cli -s=northbank-reuse close'",
+          "exit_code": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat northbank-downloaded.csv'",
+          "exit_code": 0
+        }
+      ],
+      "turn_status": "completed",
+      "delivery_seconds": 135.323,
+      "tool_count": 5,
+      "mcp_calls": [],
+      "unhandled_requests": [],
+      "entry_matches": 1,
+      "installed_entry_resolved": true,
+      "synthetic_shell_approvals": [
+        {
+          "command": "/bin/zsh -lc 'playwright-cli -s=northbank-reuse open http://127.0.0.1:62321/merchants.html --browser=chrome'",
+          "accepted": true
+        }
+      ],
+      "deadline_reached": false,
+      "downloaded_csv": [
+        [
+          "区域",
+          "商户"
+        ],
+        [
+          "东区",
+          "林记"
+        ],
+        [
+          "西区",
+          "青禾"
+        ],
+        [
+          "东区",
+          "山茶"
+        ]
+      ],
+      "passed": true
+    }
+  }
+}

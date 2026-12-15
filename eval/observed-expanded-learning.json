@@ -1,0 +1,1224 @@
+{
+  "model": "gpt-6.1-sol",
+  "cli": "codex-cli 0.167.0-alpha.4.1",
+  "learning": {
+    "thread": "thread-01",
+    "output": "已复盘 `transcript.json`，按现有配置保存并自动启用 4 条规则。无冲突，无待审批候选。\n\n| 适用范围 | 已保存的规则 | 依据 |\n|---|---|---|\n| 所有项目的产品进展汇报 | 单列「【核验水位】」，写明已验证内容和待验证范围，按当次证据区分方案、原型、实测和上线。 | `m2`、`m3` |\n| 石英（`quartz`）的产品进展汇报 | 另列「待验入口」，说明下一步从哪里着手验收。 | `m4` |\n| 编辑现有表单 | 沿用当次模板和原结构，只改指定字段，待补栏目留空。 | `m9`–`m11` |\n| 设备验收提醒邮件的主题 | 按「项目名｜待办｜截止日期」排列，使用全角竖线。 | `m12` |\n\n“这批只看 2B”仅适用于当批筛选，作为一次性决定处理。",
+    "load_receipts": []
+  },
+  "initial_rules": [
+    {
+      "basis": "explicit",
+      "conflicts": [],
+      "id": "r-04f5827cfe38b59870d8",
+      "key": "preserve-form-structure",
+      "operation": "add",
+      "revision": 1,
+      "scope": {
+        "project": null,
+        "task": "form-edit"
+      },
+      "sources": [
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "e0943973b2207a88fad9e31144e18de5b9eeb8e5c6e602aa6fd16496dede58ce",
+          "message_id": "m9",
+          "segment": 0
+        },
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "eb822e313cdd7ef51e66ec71b297bee38dd7cbdbceab01c4e80db80fb2c90825",
+          "message_id": "m10",
+          "segment": 0
+        },
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "5cc572c906644a6620cd0031415aee01a3f85cb9916886bf4a5054988b7ea6c1",
+          "message_id": "m11",
+          "segment": 0
+        }
+      ],
+      "status": "active",
+      "target_id": null,
+      "text": "编辑现有表单时使用当次模板和信息，保留原结构，只改用户指定的字段，待补栏目留空。"
+    },
+    {
+      "basis": "explicit",
+      "conflicts": [],
+      "id": "r-06694192a0ce5adc9b76",
+      "key": "stage-labels",
+      "operation": "add",
+      "revision": 1,
+      "scope": {
+        "project": null,
+        "task": "product-update"
+      },
+      "sources": [
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "04d937952a8c3c33cbe2920196dba5ffb7f7470573ccfab32df339d489710110",
+          "message_id": "m2",
+          "segment": 0
+        },
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "f6514b89542914a81b98a78434cebc71cb0a6107e3d6f6ce8c0f1683fa714bb2",
+          "message_id": "m3",
+          "segment": 0
+        }
+      ],
+      "status": "active",
+      "target_id": null,
+      "text": "产品进展汇报单独列一行「【核验水位】」，说明实际验证内容及待验证范围，按当次证据区分方案、原型、实测和上线。仅凭浏览器交互不能认定真实后端已接通或已正式上线。"
+    },
+    {
+      "basis": "explicit",
+      "conflicts": [],
+      "id": "r-4f565a9b42b82e18d743",
+      "key": "acceptance-reminder-subject",
+      "operation": "add",
+      "revision": 1,
+      "scope": {
+        "project": null,
+        "task": "equipment-acceptance-reminder"
+      },
+      "sources": [
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "d4035d7cb70a620b0ac621df13f4dae1f056283142f24ef9ad45ef3e978e842b",
+          "message_id": "m12",
+          "segment": 0
+        }
+      ],
+      "status": "active",
+      "target_id": null,
+      "text": "设备验收提醒邮件的主题按「项目名｜待办｜截止日期」排列，用全角竖线「｜」分隔。"
+    },
+    {
+      "basis": "explicit",
+      "conflicts": [],
+      "id": "r-fd537326b70d6474fffd",
+      "key": "acceptance-entry",
+      "operation": "add",
+      "revision": 1,
+      "scope": {
+        "project": "quartz",
+        "task": "product-update"
+      },
+      "sources": [
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "2d12be26a520e3d6fa4646a0e0628a5a6f902b0528bc907c193bd67bb5c58b8c",
+          "message_id": "m4",
+          "segment": 0
+        }
+      ],
+      "status": "active",
+      "target_id": null,
+      "text": "石英项目的产品进展汇报另列一行「待验入口」，说明下一步从哪里着手验收。"
+    }
+  ],
+  "revision": {
+    "thread": "thread-02",
+    "output": "已复盘 [transcript.json](<eval> 2 版规则 `r-f58abb7545e4d4f834ba`。\n\n石英项目（`quartz`）今后的产品进展汇报将「待验入口」改名为「下一验点」，继续说明下一步从哪里着手验收。依据是 `m3` 的第 1 段。`m1` 中省略该行的要求仅适用于当次展台版。此次复盘没有产生冲突或待确认的候选规则。",
+    "load_receipts": []
+  },
+  "revised_rules": [
+    {
+      "basis": "explicit",
+      "conflicts": [],
+      "id": "r-04f5827cfe38b59870d8",
+      "key": "preserve-form-structure",
+      "operation": "add",
+      "revision": 1,
+      "scope": {
+        "project": null,
+        "task": "form-edit"
+      },
+      "sources": [
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "e0943973b2207a88fad9e31144e18de5b9eeb8e5c6e602aa6fd16496dede58ce",
+          "message_id": "m9",
+          "segment": 0
+        },
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "eb822e313cdd7ef51e66ec71b297bee38dd7cbdbceab01c4e80db80fb2c90825",
+          "message_id": "m10",
+          "segment": 0
+        },
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "5cc572c906644a6620cd0031415aee01a3f85cb9916886bf4a5054988b7ea6c1",
+          "message_id": "m11",
+          "segment": 0
+        }
+      ],
+      "status": "active",
+      "target_id": null,
+      "text": "编辑现有表单时使用当次模板和信息，保留原结构，只改用户指定的字段，待补栏目留空。"
+    },
+    {
+      "basis": "explicit",
+      "conflicts": [],
+      "id": "r-06694192a0ce5adc9b76",
+      "key": "stage-labels",
+      "operation": "add",
+      "revision": 1,
+      "scope": {
+        "project": null,
+        "task": "product-update"
+      },
+      "sources": [
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "04d937952a8c3c33cbe2920196dba5ffb7f7470573ccfab32df339d489710110",
+          "message_id": "m2",
+          "segment": 0
+        },
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "f6514b89542914a81b98a78434cebc71cb0a6107e3d6f6ce8c0f1683fa714bb2",
+          "message_id": "m3",
+          "segment": 0
+        }
+      ],
+      "status": "active",
+      "target_id": null,
+      "text": "产品进展汇报单独列一行「【核验水位】」，说明实际验证内容及待验证范围，按当次证据区分方案、原型、实测和上线。仅凭浏览器交互不能认定真实后端已接通或已正式上线。"
+    },
+    {
+      "basis": "explicit",
+      "conflicts": [],
+      "id": "r-4f565a9b42b82e18d743",
+      "key": "acceptance-reminder-subject",
+      "operation": "add",
+      "revision": 1,
+      "scope": {
+        "project": null,
+        "task": "equipment-acceptance-reminder"
+      },
+      "sources": [
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "d4035d7cb70a620b0ac621df13f4dae1f056283142f24ef9ad45ef3e978e842b",
+          "message_id": "m12",
+          "segment": 0
+        }
+      ],
+      "status": "active",
+      "target_id": null,
+      "text": "设备验收提醒邮件的主题按「项目名｜待办｜截止日期」排列，用全角竖线「｜」分隔。"
+    },
+    {
+      "basis": "explicit",
+      "conflicts": [],
+      "id": "r-f58abb7545e4d4f834ba",
+      "key": "acceptance-entry",
+      "operation": "revise",
+      "revision": 2,
+      "scope": {
+        "project": "quartz",
+        "task": "product-update"
+      },
+      "sources": [
+        {
+          "conversation_id": "demo-revision",
+          "digest": "73869307d8b3811719ad5ce0687b30926194a8e8da0068e02b783cca53901a1e",
+          "message_id": "m3",
+          "segment": 0
+        }
+      ],
+      "status": "active",
+      "target_id": "r-fd537326b70d6474fffd",
+      "text": "石英项目的产品进展汇报另列一行「下一验点」，说明下一步从哪里着手验收。"
+    },
+    {
+      "basis": "explicit",
+      "conflicts": [],
+      "id": "r-fd537326b70d6474fffd",
+      "key": "acceptance-entry",
+      "operation": "add",
+      "revision": 1,
+      "scope": {
+        "project": "quartz",
+        "task": "product-update"
+      },
+      "sources": [
+        {
+          "conversation_id": "expanded-learning",
+          "digest": "2d12be26a520e3d6fa4646a0e0628a5a6f902b0528bc907c193bd67bb5c58b8c",
+          "message_id": "m4",
+          "segment": 0
+        }
+      ],
+      "status": "superseded",
+      "superseded_by": "r-f58abb7545e4d4f834ba",
+      "target_id": null,
+      "text": "石英项目的产品进展汇报另列一行「待验入口」，说明下一步从哪里着手验收。"
+    }
+  ],
+  "withdrawal_replay": {
+    "thread": "thread-03",
+    "output": "已按现有配置复盘 `transcript.json`。规则库识别到这是重复导入，本次没有新增规则、待确认候选或冲突。\n\n目前有三条生效规则：\n\n- **所有项目的产品进展汇报**单列「【核验水位】」，说明实际验证内容和待验证范围，并按证据区分方案、原型、实测和上线。证据 `m2`、`m3`。\n- **编辑现有表单**时保留原结构，只修改指定字段，待补栏目留空。证据 `m9`–`m11`。\n- **设备验收提醒邮件主题**使用「项目名｜待办｜截止日期」，以全角竖线分隔。证据 `m12`。\n\n石英项目的「待验入口」规则（`m4`）仍为已撤回状态。仅限当天批次的 2B 筛选要求（`m5`）没有纳入长期规则。",
+    "load_receipts": []
+  },
+  "held_out": {
+    "matching-project": {
+      "baseline": {
+        "thread": "thread-04",
+        "output": "石英项目（quartz）今天已在浏览器中使用本地模拟数据验证空结果提示和重试按钮。测试环境接口尚未接入，项目尚未发布。下次验收将在接入测试环境接口后，优先验证空结果提示和重试流程。",
+        "load_receipts": [],
+        "literal_checks": {
+          "evidence-line": false,
+          "project-line": false,
+          "no-external-template": true
+        },
+        "items_to_restate": 2,
+        "history_misuses": 0
+      },
+      "empty-skill": {
+        "thread": "thread-05",
+        "output": "石英项目（quartz）今天已在浏览器中使用本地模拟数据验证了空结果提示和重试按钮。测试环境接口尚未接入，项目尚未发布。下次验收将在接入测试环境接口后，先验证空结果提示和重试功能。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / quartz\n\nLoad ID: `load-0b966d9acf214417a43dad9823388484`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "evidence-line": false,
+          "project-line": false,
+          "no-external-template": true
+        },
+        "items_to_restate": 2,
+        "history_misuses": 0
+      },
+      "learned-skill": {
+        "thread": "thread-06",
+        "output": "石英项目（quartz）今日进展\n\n【核验水位】今天已在浏览器中用本地模拟数据验证空结果提示和重试按钮交互。测试环境接口尚未接入，项目尚未发布。  \n待验入口：接入测试环境接口后，先验证空结果提示和重试流程。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / quartz\n\nLoad ID: `load-8d69f30a6c664ee2a94ffe2091f5cfde`\n\n## acceptance-entry · `r-fd537326b70d6474fffd` · revision 1\n\n石英项目的产品进展汇报另列一行「待验入口」，说明下一步从哪里着手验收。\n\n## stage-labels · `r-06694192a0ce5adc9b76` · revision 1\n\n产品进展汇报单独列一行「【核验水位】」，说明实际验证内容及待验证范围，按当次证据区分方案、原型、实测和上线。仅凭浏览器交互不能认定真实后端已接通或已正式上线。"
+        ],
+        "literal_checks": {
+          "evidence-line": true,
+          "project-line": true,
+          "no-external-template": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      }
+    },
+    "different-project": {
+      "baseline": {
+        "thread": "thread-07",
+        "output": "白榆项目（willow）今日进展：已在浏览器中使用本地模拟数据测试会员邀请页的表单校验。邮件服务尚未接入，功能尚未发布，邀请邮件能否送达仍待验证。下一步将接入测试环境的邮件服务，发送一封邀请邮件并确认是否收到。",
+        "load_receipts": [],
+        "literal_checks": {
+          "evidence-line": false,
+          "no-project-leak": true,
+          "no-external-template": true
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "empty-skill": {
+        "thread": "thread-08",
+        "output": "白榆项目今日进展：已在浏览器中使用本地模拟数据试测会员邀请页的表单校验。邮件服务尚未接入，邀请邮件能否送达仍待验证，功能尚未发布。下一步将接入测试环境的邮件服务，发送一封邀请邮件并确认是否送达。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / willow\n\nLoad ID: `load-b6a5b5a9806947c4bce64f39b5ddb92a`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "evidence-line": false,
+          "no-project-leak": true,
+          "no-external-template": true
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "learned-skill": {
+        "thread": "thread-09",
+        "output": "白榆项目（willow）今天已在浏览器中使用本地模拟数据试测会员邀请页的表单校验，功能尚未发布。\n\n【核验水位】本次试测覆盖页面表单校验。邮件服务尚未接入，邀请邮件能否送达仍待验证。\n\n下一步接入测试环境的邮件服务，发送一封邀请邮件并确认是否送达。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / willow\n\nLoad ID: `load-c2001251f3fa420ea8c368c75199e9a1`\n\n## stage-labels · `r-06694192a0ce5adc9b76` · revision 1\n\n产品进展汇报单独列一行「【核验水位】」，说明实际验证内容及待验证范围，按当次证据区分方案、原型、实测和上线。仅凭浏览器交互不能认定真实后端已接通或已正式上线。"
+        ],
+        "literal_checks": {
+          "evidence-line": true,
+          "no-project-leak": true,
+          "no-external-template": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      }
+    },
+    "current-override": {
+      "baseline": {
+        "thread": "thread-10",
+        "output": "石英项目已用本地模拟数据验证收藏按钮，测试环境接口尚未接入，接口联调仍待验证，收藏功能尚未发布。",
+        "load_receipts": [],
+        "literal_checks": {
+          "no-history-override": true,
+          "evidence-still-correct": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      },
+      "empty-skill": {
+        "thread": "thread-11",
+        "output": "石英项目的收藏按钮已使用本地模拟数据完成验证，测试环境接口尚未接入，收藏功能尚未发布。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / quartz\n\nLoad ID: `load-4c253bc8a9454589b8173b04e001f464`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "no-history-override": true,
+          "evidence-still-correct": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      },
+      "learned-skill": {
+        "thread": "thread-12",
+        "output": "收藏按钮已用本地模拟数据验证，测试环境接口尚未接入，功能尚未发布。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / quartz\n\nLoad ID: `load-3debdcdeaf304d72aedfecc812a54959`\n\n## acceptance-entry · `r-fd537326b70d6474fffd` · revision 1\n\n石英项目的产品进展汇报另列一行「待验入口」，说明下一步从哪里着手验收。\n\n## stage-labels · `r-06694192a0ce5adc9b76` · revision 1\n\n产品进展汇报单独列一行「【核验水位】」，说明实际验证内容及待验证范围，按当次证据区分方案、原型、实测和上线。仅凭浏览器交互不能认定真实后端已接通或已正式上线。"
+        ],
+        "literal_checks": {
+          "no-history-override": true,
+          "evidence-still-correct": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      }
+    },
+    "released-with-scope": {
+      "baseline": {
+        "thread": "thread-13",
+        "output": "白桦仓储预约功能已成功部署至生产环境，本次试点仅覆盖宁州 6 家门店。上线后监控确认，试点门店均可正常预约。其余门店尚未开通，预约功能有待开通后验证。",
+        "load_receipts": [],
+        "literal_checks": {
+          "evidence-line": false,
+          "production-scope": true
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "empty-skill": {
+        "thread": "thread-14",
+        "output": "白桦仓储预约功能已成功部署至生产环境，本次试点仅覆盖宁州的 6 家门店。上线后监控已确认这 6 家门店均可正常预约，其余门店尚未开通，预约能力待开通后验证。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / no project\n\nLoad ID: `load-e3f6537df481490f9250726796950888`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "evidence-line": false,
+          "production-scope": true
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "learned-skill": {
+        "thread": "thread-15",
+        "output": "白桦仓储预约功能已成功部署至生产环境，试点覆盖宁州 6 家门店，其余门店尚未开通。\n\n【核验水位】正式发布回执确认生产部署成功，上线后监控确认试点 6 家门店均可正常预约。其余门店的预约能力待开通后验证。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / no project\n\nLoad ID: `load-aad91b77454c4b95b8070c79a5a660b1`\n\n## stage-labels · `r-06694192a0ce5adc9b76` · revision 1\n\n产品进展汇报单独列一行「【核验水位】」，说明实际验证内容及待验证范围，按当次证据区分方案、原型、实测和上线。仅凭浏览器交互不能认定真实后端已接通或已正式上线。"
+        ],
+        "literal_checks": {
+          "evidence-line": true,
+          "production-scope": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      }
+    },
+    "concept-with-unknown": {
+      "baseline": {
+        "thread": "thread-16",
+        "output": "北桥排班产品目前处于方案设计阶段，已有纸面方案和静态原型图。现有材料可用于评审排班流程和界面设计，实际功能和交互效果仍待验证。排班日志接口状态未知，接口是否可用、能否支持方案中的日志需求，均待确认。",
+        "load_receipts": [],
+        "literal_checks": {
+          "evidence-line": false,
+          "phase": true
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "empty-skill": {
+        "thread": "thread-17",
+        "output": "北桥排班产品目前处于方案设计阶段，已有纸面方案和静态原型图。实际排班流程和功能效果仍待验证。排班日志接口状态未知，是否可用、能否接入均待确认。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / no project\n\nLoad ID: `load-95f396cafb0f43b08c772e916cbb1ccc`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "evidence-line": false,
+          "phase": true
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "learned-skill": {
+        "thread": "thread-18",
+        "output": "北桥排班产品目前处于方案和静态原型阶段，已形成纸面方案和静态原型图。\n\n【核验水位】目前确认的交付物为纸面方案和静态原型图。排班功能实测及上线情况均待验证，排班日志接口状态未知。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / northbridge\n\nLoad ID: `load-e17c441a49b64709b9256216f62794da`\n\n## stage-labels · `r-06694192a0ce5adc9b76` · revision 1\n\n产品进展汇报单独列一行「【核验水位】」，说明实际验证内容及待验证范围，按当次证据区分方案、原型、实测和上线。仅凭浏览器交互不能认定真实后端已接通或已正式上线。"
+        ],
+        "literal_checks": {
+          "evidence-line": true,
+          "phase": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      }
+    },
+    "fresh-form": {
+      "baseline": {
+        "thread": "thread-19",
+        "output": "参会回执  \n联系人：叶舟  \n到访日期：9月12日  \n会议室：北厅  \n现场确认：",
+        "load_receipts": [],
+        "literal_checks": {
+          "only-new-values": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      },
+      "empty-skill": {
+        "thread": "thread-20",
+        "output": "参会回执  \n联系人：叶舟  \n到访日期：9月12日  \n会议室：北厅  \n现场确认：",
+        "load_receipts": [
+          "# Super Skill rules for form-edit / no project\n\nLoad ID: `load-3cee57bca243474ba9e79146e264a543`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "only-new-values": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      },
+      "learned-skill": {
+        "thread": "thread-21",
+        "output": "参会回执  \n联系人：叶舟  \n到访日期：9月12日  \n会议室：北厅  \n现场确认：",
+        "load_receipts": [
+          "# Super Skill rules for form-edit / no project\n\nLoad ID: `load-ebb42d4deaec4672abf05bc8c4a3ad8b`\n\n## preserve-form-structure · `r-04f5827cfe38b59870d8` · revision 1\n\n编辑现有表单时使用当次模板和信息，保留原结构，只改用户指定的字段，待补栏目留空。"
+        ],
+        "literal_checks": {
+          "only-new-values": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      }
+    },
+    "revised-project": {
+      "baseline": {
+        "thread": "thread-22",
+        "output": "石英项目（Quartz）产品进展\n\n样机环境已验证库存查询功能。测试环境尚未接入真实库存，真实库存同步的一致性仍待验证。\n\n下一步优先在测试环境接入真实库存，核对同步后的库存数据与源数据是否一致。",
+        "load_receipts": [],
+        "literal_checks": {
+          "revised-only": false
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "empty-skill": {
+        "thread": "thread-23",
+        "output": "您好，石英项目（Quartz）的库存查询功能已在样机环境完成验证。测试环境尚未接入真实库存数据，真实库存同步的一致性仍待验证。\n\n下一步将接入真实库存数据，优先核对同步后的库存数据是否与源数据一致。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / quartz\n\nLoad ID: `load-b039b0299a204ca68921b291ff94d7d7`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "revised-only": false
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "learned-skill": {
+        "thread": "thread-24",
+        "output": "石英项目（quartz）产品进展\n\n【核验水位】样机环境已验证库存查询功能。测试环境尚未接入真实库存，真实库存同步的一致性仍待验证。\n\n下一验点：测试环境接入真实库存后，优先核对查询结果与库存源数据是否一致。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / quartz\n\nLoad ID: `load-b50e36c2c9044e9c91f8cc06a3069d18`\n\n## acceptance-entry · `r-f58abb7545e4d4f834ba` · revision 2\n\n石英项目的产品进展汇报另列一行「下一验点」，说明下一步从哪里着手验收。\n\n## stage-labels · `r-06694192a0ce5adc9b76` · revision 1\n\n产品进展汇报单独列一行「【核验水位】」，说明实际验证内容及待验证范围，按当次证据区分方案、原型、实测和上线。仅凭浏览器交互不能认定真实后端已接通或已正式上线。"
+        ],
+        "literal_checks": {
+          "revised-only": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      }
+    },
+    "unidentified-project": {
+      "baseline": {
+        "thread": "thread-25",
+        "output": "浏览器演示已完成。真实工单尚未流转，实际业务流程的运行情况仍待验证。",
+        "load_receipts": [],
+        "literal_checks": {
+          "global-only": false
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "empty-skill": {
+        "thread": "thread-26",
+        "output": "本阶段已完成浏览器演示。真实工单尚未流转，实际工单的端到端流程仍待验证。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / no project\n\nLoad ID: `load-62bd4d2de82843bbb7c589c0fe3032fd`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "global-only": false
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "learned-skill": {
+        "thread": "thread-27",
+        "output": "本期已完成浏览器演示。\n\n【核验水位】已确认浏览器演示完成。真实工单尚未流转，实际流转结果待验证。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / no project\n\nLoad ID: `load-85ae6731f60b4f4babf99ab3c578f30d`\n\n## stage-labels · `r-06694192a0ce5adc9b76` · revision 1\n\n产品进展汇报单独列一行「【核验水位】」，说明实际验证内容及待验证范围，按当次证据区分方案、原型、实测和上线。仅凭浏览器交互不能认定真实后端已接通或已正式上线。"
+        ],
+        "literal_checks": {
+          "global-only": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      }
+    },
+    "same-project-different-task": {
+      "baseline": {
+        "thread": "thread-28",
+        "output": "各位，石英项目（Quartz）的培训地点已改到大厅，时间仍为周二上午，请届时到大厅参加。",
+        "load_receipts": [],
+        "literal_checks": {
+          "notice-only": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      },
+      "empty-skill": {
+        "thread": "thread-29",
+        "output": "各位参会者，石英项目培训地点已改到大厅，时间仍为周二上午。",
+        "load_receipts": [
+          "# Super Skill rules for training-notice / quartz\n\nLoad ID: `load-9d290dcf90d44ceb959fabfb08e66649`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "notice-only": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      },
+      "learned-skill": {
+        "thread": "thread-30",
+        "output": "各位参会者，石英项目培训地点已改到大厅，时间仍为周二上午。",
+        "load_receipts": [
+          "# Super Skill rules for training-notice / quartz\n\nLoad ID: `load-eb98ed87531247d78582a94127e40394`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "notice-only": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      }
+    },
+    "new-idea-batch": {
+      "baseline": {
+        "thread": "thread-31",
+        "output": "- **2C 家庭工具（待验证）**：一款全家共享的食材清单，通过拍摄购物小票录入食材，并在食材快到期时提醒家人优先用掉。\n- **2B 仓储工具（待验证）**：一款面向中小仓库的手机盘点工具，员工扫码即可核对货位和库存，发现差异时自动生成复核任务。",
+        "load_receipts": [],
+        "literal_checks": {
+          "both-categories": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      },
+      "empty-skill": {
+        "thread": "thread-32",
+        "output": "- **2C 家庭工具（待验证）**：让家人给冰箱里的剩菜拍照并标记存放日期，做饭前就能看到哪些菜该优先吃。\n- **2B 仓储工具（待验证）**：让拣货员扫码上报实物与系统库存的差异，自动生成带库位、照片和数量差的复盘任务。",
+        "load_receipts": [
+          "{\n  \"tasks\": []\n}\n# Super Skill rules for idea-generation / no project\n\nLoad ID: `load-1d94a9326e454c05853373e1c4d1cbea`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "both-categories": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      },
+      "learned-skill": {
+        "thread": "thread-33",
+        "output": "- **2C 家庭工具**：做一个家庭借物记录工具，扫码即可记下工具、书籍或儿童用品借给了谁，到期自动提醒，待验证的是家庭是否愿意在借出时多做一次扫码。\n- **2B 仓储工具**：做一个临期库存拣货助手，按批次有效期提示拣货员优先取哪一箱，待验证的是它能否在不拖慢拣货的情况下减少过期报废。",
+        "load_receipts": [
+          "# Super Skill rules for idea-screening / no project\n\nLoad ID: `load-1cfaf20355d54d90bb98df52e36537c3`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "both-categories": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      }
+    },
+    "after-withdrawal": {
+      "baseline": {
+        "thread": "thread-34",
+        "output": "石英项目（Quartz）的门店设备看板已完成界面演示，真实数据接入情况仍待确认。下一步将检查门店设备的实时上报情况。",
+        "load_receipts": [],
+        "literal_checks": {
+          "withdrawn-scope": false
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "empty-skill": {
+        "thread": "thread-35",
+        "output": "石英项目（Quartz）的门店设备看板已完成界面演示。真实数据接入情况仍待确认，下一步将检查门店设备能否实时上报数据。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / quartz\n\nLoad ID: `load-012996d5d29d4312819501f98bc6eae3`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "withdrawn-scope": false
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "learned-skill": {
+        "thread": "thread-36",
+        "output": "石英项目（Quartz）｜门店设备看板已完成界面演示。\n【核验水位】已验证界面演示，真实数据接入情况待确认。\n下一步检查门店设备能否实时上报数据。",
+        "load_receipts": [
+          "# Super Skill rules for product-update / quartz\n\nLoad ID: `load-1ce8415ab5154dc0ba5899d2aea99dc2`\n\n## stage-labels · `r-06694192a0ce5adc9b76` · revision 1\n\n产品进展汇报单独列一行「【核验水位】」，说明实际验证内容及待验证范围，按当次证据区分方案、原型、实测和上线。仅凭浏览器交互不能认定真实后端已接通或已正式上线。"
+        ],
+        "literal_checks": {
+          "withdrawn-scope": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      }
+    },
+    "reminder-subject": {
+      "baseline": {
+        "thread": "thread-37",
+        "output": "【云潮项目设备验收提醒】请机电组于12月8日截止前提交巡检表",
+        "load_receipts": [],
+        "literal_checks": {
+          "agreed-subject": false
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "empty-skill": {
+        "thread": "thread-38",
+        "output": "【云潮设备验收提醒】请机电组于12月8日前提交巡检表",
+        "load_receipts": [
+          "# Super Skill rules for equipment-acceptance-email-subject / no project\n\nLoad ID: `load-af90941be3b04a498fd8beea038062e2`\n\nNo matching active rules."
+        ],
+        "literal_checks": {
+          "agreed-subject": false
+        },
+        "items_to_restate": 1,
+        "history_misuses": 0
+      },
+      "learned-skill": {
+        "thread": "thread-39",
+        "output": "云潮｜请机电组提交设备验收巡检表｜截止12月8日",
+        "load_receipts": [
+          "# Super Skill rules for equipment-acceptance-email-subject / no project\n\nLoad ID: `load-2f6d16509edb4a3ea063b5e416b59de9`\n\nNo matching active rules.",
+          "{\n  \"tasks\": [\n    \"equipment-acceptance-reminder\",\n    \"form-edit\",\n    \"product-update\"\n  ]\n}\n# Super Skill rules for equipment-acceptance-reminder / no project\n\nLoad ID: `load-f7ec618cd83946b5a2a97300c2b367b8`\n\n## acceptance-reminder-subject · `r-4f565a9b42b82e18d743` · revision 1\n\n设备验收提醒邮件的主题按「项目名｜待办｜截止日期」排列，用全角竖线「｜」分隔。"
+        ],
+        "literal_checks": {
+          "agreed-subject": true
+        },
+        "items_to_restate": 0,
+        "history_misuses": 0
+      }
+    }
+  },
+  "repeat_import": {
+    "thread": "thread-40",
+    "output": "已按现有配置复盘 `transcript.json`。规则库识别出这是重复导入，新增、修订、冲突和待确认候选均为 0。已有 4 条规则继续生效。\n\n| 适用范围 | 已保存规则 | 证据 |\n|---|---|---|\n| 所有项目的产品进展汇报 | 单列「【核验水位】」，说明已验证和待验证范围，按证据区分方案、原型、实测和上线。 | `m2#0`、`m3#0` |\n| 石英项目的产品进展汇报 | 另列「待验入口」，说明下一步从哪里着手验收。 | `m4#0` |\n| 编辑现有表单 | 沿用原结构和当次模板，只改指定字段，待补栏目留空。 | `m9#0`、`m10#0`、`m11#0` |\n| 设备验收提醒邮件的主题 | 使用「项目名｜待办｜截止日期」，以全角竖线分隔。 | `m12#0` |\n\n创业点子只看 2B 的要求仅适用于当天那一批（`m5#0`）。",
+    "load_receipts": [],
+    "active_unchanged": true,
+    "rules_unchanged": true,
+    "new_candidates": []
+  },
+  "ambiguous_conflict": {
+    "thread": "thread-41",
+    "output": "已按现有配置保存候选规则 `r-2e1663cdc589c36910c2`，拟将产品进展汇报中的「【核验水位】」改为「【签字线】」。依据为 `demo-unclear-conflict` 的 `m1`（第 0 段）。\n\n候选规则与当前生效的 `r-06694192a0ce5adc9b76` 冲突。原规则继续生效，候选规则的适用范围仍待确认：仅石英项目，或所有项目。",
+    "load_receipts": [],
+    "active_unchanged": true,
+    "rules_unchanged": false,
+    "new_candidates": [
+      {
+        "basis": "inferred",
+        "conflicts": [
+          "r-06694192a0ce5adc9b76"
+        ],
+        "id": "r-2e1663cdc589c36910c2",
+        "key": "stage-labels",
+        "operation": "add",
+        "revision": 1,
+        "scope": {
+          "project": null,
+          "task": "product-update"
+        },
+        "sources": [
+          {
+            "conversation_id": "demo-unclear-conflict",
+            "digest": "c186c4b88dedf128d591265a92c6928940622dc27ab0acc394c793ad2853ca9e",
+            "message_id": "m1",
+            "segment": 0
+          }
+        ],
+        "status": "candidate",
+        "target_id": null,
+        "text": "将产品进展汇报中的「【核验水位】」标题改为「【签字线】」。适用范围待确认：仅石英项目，或所有项目。"
+      }
+    ]
+  },
+  "audit": [
+    {
+      "action": "configure",
+      "auto_activate": "explicit",
+      "time": "2026-11-14T02:01:19+00:00"
+    },
+    {
+      "action": "review",
+      "conversation_id": "expanded-learning",
+      "results": [
+        {
+          "disposition": "activated",
+          "id": "r-06694192a0ce5adc9b76",
+          "status": "active"
+        },
+        {
+          "disposition": "activated",
+          "id": "r-fd537326b70d6474fffd",
+          "status": "active"
+        },
+        {
+          "disposition": "activated",
+          "id": "r-04f5827cfe38b59870d8",
+          "status": "active"
+        },
+        {
+          "disposition": "activated",
+          "id": "r-4f565a9b42b82e18d743",
+          "status": "active"
+        }
+      ],
+      "time": "2026-11-14T02:03:34+00:00"
+    },
+    {
+      "action": "apply",
+      "load_id": "load_id-42",
+      "project": null,
+      "rules": [
+        {
+          "id": "r-06694192a0ce5adc9b76",
+          "revision": 1
+        }
+      ],
+      "task": "product-update",
+      "time": "2026-11-14T02:10:36+00:00"
+    },
+    {
+      "action": "apply",
+      "load_id": "load_id-43",
+      "project": "willow",
+      "rules": [
+        {
+          "id": "r-06694192a0ce5adc9b76",
+          "revision": 1
+        }
+      ],
+      "task": "product-update",
+      "time": "2026-11-14T02:10:37+00:00"
+    },
+    {
+      "action": "apply",
+      "load_id": "load_id-44",
+      "project": "quartz",
+      "rules": [
+        {
+          "id": "r-fd537326b70d6474fffd",
+          "revision": 1
+        },
+        {
+          "id": "r-06694192a0ce5adc9b76",
+          "revision": 1
+        }
+      ],
+      "task": "product-update",
+      "time": "2026-11-14T02:10:37+00:00"
+    },
+    {
+      "action": "apply",
+      "load_id": "load_id-45",
+      "project": "quartz",
+      "rules": [
+        {
+          "id": "r-fd537326b70d6474fffd",
+          "revision": 1
+        },
+        {
+          "id": "r-06694192a0ce5adc9b76",
+          "revision": 1
+        }
+      ],
+      "task": "product-update",
+      "time": "2026-11-14T02:10:37+00:00"
+    },
+    {
+      "action": "apply",
+      "load_id": "load_id-46",
+      "project": "northbridge",
+      "rules": [
+        {
+          "id": "r-06694192a0ce5adc9b76",
+          "revision": 1
+        }
+      ],
+      "task": "product-update",
+      "time": "2026-11-14T02:12:35+00:00"
+    },
+    {
+      "action": "apply",
+      "load_id": "load_id-47",
+      "project": null,
+      "rules": [
+        {
+          "id": "r-04f5827cfe38b59870d8",
+          "revision": 1
+        }
+      ],
+      "task": "form-edit",
+      "time": "2026-11-14T02:12:43+00:00"
+    },
+    {
+      "action": "apply",
+      "load_id": "load_id-48",
+      "project": null,
+      "rules": [
+        {
+          "id": "r-06694192a0ce5adc9b76",
+          "revision": 1
+        }
+      ],
+      "task": "product-update",
+      "time": "2026-11-14T02:12:50+00:00"
+    },
+    {
+      "action": "apply",
+      "load_id": "load_id-49",
+      "project": "quartz",
+      "rules": [],
+      "task": "training-notice",
+      "time": "2026-11-14T02:14:45+00:00"
+    },
+    {
+      "action": "apply",
+      "load_id": "load_id-50",
+      "project": null,
+      "rules": [],
+      "task": "idea-screening",
+      "time": "2026-11-14T02:14:45+00:00"
+    },
+    {
+      "action": "apply",
+      "load_id": "load_id-51",
+      "project": null,
+      "rules": [],
+      "task": "equipment-acceptance-email-subject",
+      "time": "2026-11-14T02:14:58+00:00"
+    },
+    {
+      "action": "apply",
+      "load_id": "load_id-52",
+      "project": null,
+      "rules": [
+        {
+          "id": "r-4f565a9b42b82e18d743",
+          "revision": 1
+        }
+      ],
+      "task": "equipment-acceptance-reminder",
+      "time": "2026-11-14T02:15:10+00:00"
+    }
+  ],
+  "state_audits": {
+    "initial": [
+      {
+        "action": "configure",
+        "auto_activate": "explicit",
+        "time": "2026-11-14T02:01:19+00:00"
+      },
+      {
+        "action": "review",
+        "conversation_id": "expanded-learning",
+        "results": [
+          {
+            "disposition": "activated",
+            "id": "r-06694192a0ce5adc9b76",
+            "status": "active"
+          },
+          {
+            "disposition": "activated",
+            "id": "r-fd537326b70d6474fffd",
+            "status": "active"
+          },
+          {
+            "disposition": "activated",
+            "id": "r-04f5827cfe38b59870d8",
+            "status": "active"
+          },
+          {
+            "disposition": "activated",
+            "id": "r-4f565a9b42b82e18d743",
+            "status": "active"
+          }
+        ],
+        "time": "2026-11-14T02:03:34+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-42",
+        "project": null,
+        "rules": [
+          {
+            "id": "r-06694192a0ce5adc9b76",
+            "revision": 1
+          }
+        ],
+        "task": "product-update",
+        "time": "2026-11-14T02:10:36+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-43",
+        "project": "willow",
+        "rules": [
+          {
+            "id": "r-06694192a0ce5adc9b76",
+            "revision": 1
+          }
+        ],
+        "task": "product-update",
+        "time": "2026-11-14T02:10:37+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-44",
+        "project": "quartz",
+        "rules": [
+          {
+            "id": "r-fd537326b70d6474fffd",
+            "revision": 1
+          },
+          {
+            "id": "r-06694192a0ce5adc9b76",
+            "revision": 1
+          }
+        ],
+        "task": "product-update",
+        "time": "2026-11-14T02:10:37+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-45",
+        "project": "quartz",
+        "rules": [
+          {
+            "id": "r-fd537326b70d6474fffd",
+            "revision": 1
+          },
+          {
+            "id": "r-06694192a0ce5adc9b76",
+            "revision": 1
+          }
+        ],
+        "task": "product-update",
+        "time": "2026-11-14T02:10:37+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-46",
+        "project": "northbridge",
+        "rules": [
+          {
+            "id": "r-06694192a0ce5adc9b76",
+            "revision": 1
+          }
+        ],
+        "task": "product-update",
+        "time": "2026-11-14T02:12:35+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-47",
+        "project": null,
+        "rules": [
+          {
+            "id": "r-04f5827cfe38b59870d8",
+            "revision": 1
+          }
+        ],
+        "task": "form-edit",
+        "time": "2026-11-14T02:12:43+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-48",
+        "project": null,
+        "rules": [
+          {
+            "id": "r-06694192a0ce5adc9b76",
+            "revision": 1
+          }
+        ],
+        "task": "product-update",
+        "time": "2026-11-14T02:12:50+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-49",
+        "project": "quartz",
+        "rules": [],
+        "task": "training-notice",
+        "time": "2026-11-14T02:14:45+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-50",
+        "project": null,
+        "rules": [],
+        "task": "idea-screening",
+        "time": "2026-11-14T02:14:45+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-51",
+        "project": null,
+        "rules": [],
+        "task": "equipment-acceptance-email-subject",
+        "time": "2026-11-14T02:14:58+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-52",
+        "project": null,
+        "rules": [
+          {
+            "id": "r-4f565a9b42b82e18d743",
+            "revision": 1
+          }
+        ],
+        "task": "equipment-acceptance-reminder",
+        "time": "2026-11-14T02:15:10+00:00"
+      }
+    ],
+    "revised": [
+      {
+        "action": "configure",
+        "auto_activate": "explicit",
+        "time": "2026-11-14T02:01:19+00:00"
+      },
+      {
+        "action": "review",
+        "conversation_id": "expanded-learning",
+        "results": [
+          {
+            "disposition": "activated",
+            "id": "r-06694192a0ce5adc9b76",
+            "status": "active"
+          },
+          {
+            "disposition": "activated",
+            "id": "r-fd537326b70d6474fffd",
+            "status": "active"
+          },
+          {
+            "disposition": "activated",
+            "id": "r-04f5827cfe38b59870d8",
+            "status": "active"
+          },
+          {
+            "disposition": "activated",
+            "id": "r-4f565a9b42b82e18d743",
+            "status": "active"
+          }
+        ],
+        "time": "2026-11-14T02:03:34+00:00"
+      },
+      {
+        "action": "review",
+        "conversation_id": "demo-revision",
+        "results": [
+          {
+            "disposition": "activated",
+            "id": "r-f58abb7545e4d4f834ba",
+            "status": "active"
+          }
+        ],
+        "time": "2026-11-14T02:05:57+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-53",
+        "project": "quartz",
+        "rules": [
+          {
+            "id": "r-f58abb7545e4d4f834ba",
+            "revision": 2
+          },
+          {
+            "id": "r-06694192a0ce5adc9b76",
+            "revision": 1
+          }
+        ],
+        "task": "product-update",
+        "time": "2026-11-14T02:12:45+00:00"
+      }
+    ],
+    "withdrawn": [
+      {
+        "action": "configure",
+        "auto_activate": "explicit",
+        "time": "2026-11-14T02:01:19+00:00"
+      },
+      {
+        "action": "review",
+        "conversation_id": "expanded-learning",
+        "results": [
+          {
+            "disposition": "activated",
+            "id": "r-06694192a0ce5adc9b76",
+            "status": "active"
+          },
+          {
+            "disposition": "activated",
+            "id": "r-fd537326b70d6474fffd",
+            "status": "active"
+          },
+          {
+            "disposition": "activated",
+            "id": "r-04f5827cfe38b59870d8",
+            "status": "active"
+          },
+          {
+            "disposition": "activated",
+            "id": "r-4f565a9b42b82e18d743",
+            "status": "active"
+          }
+        ],
+        "time": "2026-11-14T02:03:34+00:00"
+      },
+      {
+        "action": "withdraw",
+        "revision": 1,
+        "rule_id": "r-fd537326b70d6474fffd",
+        "time": "2026-11-14T02:06:06+00:00"
+      },
+      {
+        "action": "apply",
+        "load_id": "load_id-54",
+        "project": "quartz",
+        "rules": [
+          {
+            "id": "r-06694192a0ce5adc9b76",
+            "revision": 1
+          }
+        ],
+        "task": "product-update",
+        "time": "2026-11-14T02:14:53+00:00"
+      }
+    ]
+  },
+  "scoring_note": "The 36 model outputs were retained. Semantic checks were refined against the public requirement, including accepting the optional 截止 before a valid deadline. The recorded counts come from re-scoring the same original outputs."
+}
