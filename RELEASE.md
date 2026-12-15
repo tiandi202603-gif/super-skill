@@ -1,8 +1,10 @@
-# Super Skill 0.1.0-preview.20261215
+# Super Skill 0.1.0-preview.20261215.2
 
 This preview adds account-free Ollama setup instructions for Claude Code CLI and GitHub Copilot CLI. Recommendation tools point to the relevant local catalog before requesting approval. Unverified sources are rejected and return the relevant catalog path for retry. The form uses the catalog's maintained conditions for listed Skills. [Local-model acceptance and client limits](eval/HOST-COMPATIBILITY.md)
 
-Run `shasum -a 256 -c super-skill-0.1.0-preview.20261215.zip.sha256` beside the downloaded ZIP.
+The Linux checks use Ubuntu 24.04 to keep testing on Python 3.9. The initial build could not start the tests on Ubuntu 26.04.
+
+Run `shasum -a 256 -c super-skill-0.1.0-preview.20261215.2.zip.sha256` beside the downloaded ZIP.
 
 ## December 14 preview (0.1.0-preview.20261214)
 

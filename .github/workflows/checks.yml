@@ -9,9 +9,11 @@ jobs:
   tests:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          # The Python 3.9 x64 build is available for Ubuntu 24.04.
+          - os: ubuntu-24.04
             python: '3.9'
           - os: macos-latest
             python: '3.12'

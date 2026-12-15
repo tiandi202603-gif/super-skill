@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = "super-skill/"
-VERSION = "0.1.0-preview.20261215"
+VERSION = "0.1.0-preview.20261215.2"
 PUBLIC_VIDEO_SHA256 = {
     "media/super-skill-demo.en.mp4": "d37b60ad97a0c9018e0470f78a218ead63c04793b76cfdc7bfa210d6df5a3ba5",
     "media/super-skill-demo.zh-CN.mp4": "82c9440217aad6afdbf4b43bc4e9f6dfc1d7a565b1e0b57bac0d24328a71e4c2",

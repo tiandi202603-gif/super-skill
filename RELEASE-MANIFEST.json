@@ -1,14 +1,14 @@
 {
   "license": "MIT",
   "sha256": {
-    ".github/workflows/checks.yml": "ee27c5dad026f805426ad381f2c5fd0fd24d88d61745cd5e2b6e4a0101fa12d6",
+    ".github/workflows/checks.yml": "a2b6cbd37b15396f1fd98bcf428a33212f790fb83fb46be38a164d43b3998351",
     ".gitignore": "98146505eca7156ae0350014a7e38c8d35fb7d9ac14512eeb2278cb3ab808122",
     "CONTRIBUTING.md": "fad9d6ab0815ec82e7f2f8e8b42c5865186bfe4eb308b00f20230cd1b545995a",
     "LICENSE": "cc6a646986ccd4d29dab75449e671056dc7023219d9f0eddfaab2440761d1ea0",
     "PROGRESS.md": "4e82521d778385be69417fce709676afe9b2f2c56ac3716e2698effd08766d68",
     "README.md": "941dda0cc7e899bd757adc85a743a50f25a7241024ef54ad093dd22e1eb22a94",
-    "README.zh-CN.md": "90d6eebaca0e19e21c9a1de5f88fd0815c30f2298b0094046658f1c75f9240a8",
-    "RELEASE.md": "a4e132d65fe1ef0d9554b39861d5b5584ce71c867af0e4786a1633545d2c4250",
+    "README.zh-CN.md": "cd65da2055fd1237976bf9d023e43e48baf81e4f1b150ba259adc8ac24c92762",
+    "RELEASE.md": "b761b765427392eb052b15122f60518a1290b1c0646733bb5dd960bef05c9b5e",
     "SECURITY.md": "3ca81a21e108bfe880ec9491ce144ece978e987fc0b8b8cb016993054b54049c",
     "SKILL.md": "bd76acc9e64ede393ee7f13629074d60330028a97190723ac859697eebafec5f",
     "eval/COVERAGE.md": "912c639039e2535a1ef5908fa0bb73703fedeb64d103568a7f2b6b5dac8d184a",
@@ -120,7 +120,7 @@
     "eval/project-cases/visual-drift/project/style/base.css": "839ce5c197cd2d69798a07e54bc0793ac08eb1eca88301aacb67a03d6e55308b",
     "eval/project-cases/visual-drift/project/theme.html": "555ce5d98fd5216be9bbeda9de7417a8cc06c55e9a4ec50f6dae101537e62e7f",
     "eval/project_run.py": "76b4e24d9d62893c3bda613077d070d8057b5c6c1d0f699d0088e203b565b38a",
-    "eval/release_bundle.py": "9b4e9c1fb681ebf1045a125ee6035b6bb998b7f2e20f706ca006430583c4fe37",
+    "eval/release_bundle.py": "9574cf173e9708dc069f80d5138cb562121c9779a41542304a420970d5096a05",
     "eval/replay-cases.json": "5414f6b4feed41caca01c04fcac1fe0b3e1c3d666de1f512959a844c4aa1177c",
     "eval/replay_run.py": "4480daae94df5b48f6a03cc8258f2c9c6e543c3d15f8dd65fb189ae104ac753b",
     "eval/restart_run.py": "c4e775d447dfbf1d35def867bc163d1c4369841184c5e13d4a469d7755f89077",
@@ -176,5 +176,5 @@
   "third_party": {
     "references/playwright-trial-snapshot.json": "Apache-2.0"
   },
-  "version": "0.1.0-preview.20261215"
+  "version": "0.1.0-preview.20261215.2"
 }

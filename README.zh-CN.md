@@ -135,7 +135,7 @@ Skill 参与任务时，根据已经发生的纠正、重复步骤、能力缺�
 
 ## 构建本地源码包
 
-在本源码目录运行 `python3 eval/release_bundle.py`，生成 `dist/super-skill-0.1.0-preview.20261215.zip` 和对应的 SHA-256 校验文件。包内含安装入口、项目协作约定、测试、合成样例、公开验收记录及中英文演示。解压后按上述步骤安装，或用 `python3 eval/install_run.py --bundle dist/super-skill-0.1.0-preview.20261215.zip --output /tmp/super-skill-install.json` 重跑从安装到跨会话复用的流程。
+在本源码目录运行 `python3 eval/release_bundle.py`，生成 `dist/super-skill-0.1.0-preview.20261215.2.zip` 和对应的 SHA-256 校验文件。包内含安装入口、项目协作约定、测试、合成样例、公开验收记录及中英文演示。解压后按上述步骤安装，或用 `python3 eval/install_run.py --bundle dist/super-skill-0.1.0-preview.20261215.2.zip --output /tmp/super-skill-install.json` 重跑从安装到跨会话复用的流程。
 
 在专用测试账户上给安装评测加 `--scope user`，可验证用户级入口与两个同别名项目的隔离。脚本临时创建测试链接，发现已有同名安装时会停止。请保存输出作为候选包的安装证据。
 
@@ -143,9 +143,9 @@ Skill 参与任务时，根据已经发生的纠正、重复步骤、能力缺�
 
 运行 `python3 -B eval/blind_routing_run.py --output /tmp/super-skill-blind-routing.json`，可重跑同证据换问法、同问法换证据、规范、流程提炼及简短任务六条盲测。测试程序取消每个选框，分开记录业务结果、触发类型和选择前的文件变化。 [11 月 26 日记录](eval/observed-blind-routing-20261126.json)
 
-当前版本的弹窗回归用 `python3 eval/popup_run.py --suite all --bundle dist/super-skill-0.1.0-preview.20261215.zip --output /tmp/super-skill-popup-eval.json`。用 `--suite catalog` 可单独重跑口头说明多次漏检、线索仅在项目资料、已有能力已覆盖这三种情形，并比对弹窗和保存的实际版本。维护者可用 `python3 eval/catalog_audit.py --output /tmp/super-skill-catalog-audit.json` 在线核对清单的上游名称与许可证标注。该检查只读取公开文件。
+当前版本的弹窗回归用 `python3 eval/popup_run.py --suite all --bundle dist/super-skill-0.1.0-preview.20261215.2.zip --output /tmp/super-skill-popup-eval.json`。用 `--suite catalog` 可单独重跑口头说明多次漏检、线索仅在项目资料、已有能力已覆盖这三种情形，并比对弹窗和保存的实际版本。维护者可用 `python3 eval/catalog_audit.py --output /tmp/super-skill-catalog-audit.json` 在线核对清单的上游名称与许可证标注。该检查只读取公开文件。
 
-`python3 -B eval/discovery_run.py --bundle dist/super-skill-0.1.0-preview.20261215.zip --output /tmp/super-skill-discovery.json` 使用随包的项目协作约定，验证用户只做普通任务时，超级 Skill 是否主动识别已验证流程并通过原生弹窗提出 Skill 草稿，同时覆盖已有等效 Skill 和一次性改字两种反例。省略 `--bundle` 可测试当前源码。
+`python3 -B eval/discovery_run.py --bundle dist/super-skill-0.1.0-preview.20261215.2.zip --output /tmp/super-skill-discovery.json` 使用随包的项目协作约定，验证用户只做普通任务时，超级 Skill 是否主动识别已验证流程并通过原生弹窗提出 Skill 草稿，同时覆盖已有等效 Skill 和一次性改字两种反例。省略 `--bundle` 可测试当前源码。
 
 涉及文本咨询、论坛式追问、工具采纳和项目旅程的历史回归，使用旧 `0.1.0-rc.1` 候选包复现。下列 `skill_catalog_run.py` 等历史脚本不用于判断当前原生弹窗的结果。
 
