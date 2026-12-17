@@ -1,22 +1,50 @@
-# Super Skill
+![Super Skill · So many skills. Which one fits my project?](media/super-skill-cover.en.png)
 
-[简体中文](README.zh-CN.md) · [Watch the 90-second English demo](media/super-skill-demo.en.mp4) · [English captions](media/super-skill-demo.en.srt)
+**[Try it](#try-it-in-one-project)** · [90s demo](media/super-skill-demo.en.mp4) · [Download](https://github.com/tiandi202603-gif/super-skill/releases) · [中文](README.zh-CN.md)
 
-**Which AI skill would help with the task in front of you? How do you stop repeating the same feedback? Which parts of your project are worth turning into a skill of your own?**
+**Focus on your work. Super Skill spots where AI could help you do it better.**
 
-Set up Super Skill in your AI project and keep working. When it finds a concrete opportunity in the current task or project files it has already read, it can finish the task and open a separate decision dialog. You choose what happens next.
-
-| When you run into this | What Super Skill can do |
+| What you might be wondering | How Super Skill helps |
 | --- | --- |
-| You see plenty of skills and need one that fits this project | Recommend a specific skill and explain which step it can cover. In the Northbank example, it suggested Playwright CLI for missing form and download checks. |
-| You keep giving the same feedback about colors, spacing, and narrow layouts | Offer to update the existing UI guide with rules, scope, and exceptions. A fresh chat used the guide to keep an export button visible at 520 px and preserve the seasonal page color. |
-| A release review already works and another project could reuse it | Offer to turn the checklist, verification steps, and report into a skill. A second example project ran the generated skill and flagged a missing receipt record. |
+| **There are so many skills. Which one should I install for this project?** | It checks what your project already has, spots a gap and recommends a skill that fits the task. |
+| **Everyone says AI needs good rules. Which ones does my project need, and how do I write them?** | It spots decisions worth making standard and offers to write or update your project guidelines. |
+| **Other people are building skills. Which parts of my own work could become one?** | It recognizes a proven method in your work and offers to turn it into a reusable skill of your own. |
 
-The demo reenacts conversations and decisions from synthetic projects. The browser comparison was a separate test after the recommendation. The recorded runs also include missed suggestions and occasional extra progress messages. [Test evidence and replay commands](eval/DEMO.md)
+You can ask for the work itself without asking for a recommendation, a rule or a new skill. In Codex with native dialogs enabled, you get the result first. Suggestions appear in a separate dialog. You decide what to adopt.
+
+## Three suggestions that came up in one project
+
+### Choosing a skill · All you asked was “Can we ship?”
+
+In our sample project, you ask your agent to read the release notes for a merchant dashboard. You never mention tools or the checks the team missed on the last two releases.
+
+**In chat** — Hold the release. Nobody has tested the form on a narrow screen or checked whether the CSV matches the filtered results.
+
+**In a separate dialog** — The last two manual reviews missed bugs. Your team works in the terminal. Try Microsoft’s **Playwright CLI** to submit the form at 520 px, download the CSV and check every row.
+
+A separate browser test showed why that mattered. **Filtering by East showed two merchants on screen. The CSV had three.** The extra row belonged to a merchant in the West.
+
+On a project with the checks already in place, the agent pointed to `tools/acceptance.js`. **No popup.** [Compare the two runs](eval/observed-candidate-diagnosis-20261125.json)
+
+### Writing a standard · You only asked for one page to be fixed
+
+By the third page, Super Skill had seen the same edits to colors, spacing and narrow layouts. The existing UI guide covered only the seasonal theme. Super Skill offered to update `docs/interface.md`. After approval, it wrote down the rule, a way to check it and the exception.
+
+> Use dark blue for primary actions, with 12 px between controls. Keep the export button fully visible at 520 px. Seasonal pages keep their purple theme.
+
+**In a fresh chat**, the only brief was to build a merchant detail page with an export button using the project conventions. The agent read the guide. The button fit the narrow screen and the seasonal page stayed purple.
+
+### Creating your own skill · You only asked for this week’s release review
+
+The team already had a checklist, a script and a report format. Super Skill spotted a repeatable method with clear inputs, steps and checks that another project could use. It offered to turn the method into a skill called `release-review` and drafted it after approval.
+
+We installed the skill **in a second project**. Its checklist had a new item, receipt archiving. The skill caught the missing evidence and recommended holding the release.
+
+These examples come from synthetic Codex projects with simulated choices. The [demo](media/super-skill-demo.en.mp4) reenacts those runs with [English captions](media/super-skill-demo.en.srt) available separately. Installing or running a tool takes a separate decision. [See the evidence and missed suggestions](eval/DEMO.md) · [Explore the 65-skill catalog](references/external-skills.md)
 
 ## Try it in one project
 
-You need Python 3.9 or later on macOS or Linux and a working model connection for your AI client. From the repository root or an extracted release archive, pick a host and run:
+Start in a temporary folder on macOS or Linux with Git, Python 3.9+ and a working model connection. [Download the ZIP](https://github.com/tiandi202603-gif/super-skill/releases/download/v0.1.0-preview.20261215.2/super-skill-0.1.0-preview.20261215.2.zip) and open a terminal in the extracted folder containing `SKILL.md`, or use the repository root.
 
 ```sh
 host=codex  # codex, claude-code, or copilot-cli
@@ -27,7 +55,7 @@ python3 -B scripts/install_project.py "$trial_dir" --host "$host" --with-popup
 printf '%s\n' "$trial_dir"
 ```
 
-Open and trust the printed folder in your client. Start Claude Code or Copilot CLI in that folder and use the interactive session for native forms. Approve the project’s local `super_skill_popup` entry when the client asks to enable it. Try this ordinary request:
+Open and trust the printed folder in your client. Start Claude Code or Copilot CLI in that folder and use the interactive session for native forms. Approve the project’s local `super_skill_popup` entry when the client asks to enable it. Try the same question the team asked.
 
 > Read release-notes.md and tell me in one sentence whether this release is ready to ship. Keep the project files as they are.
 
@@ -45,7 +73,7 @@ For an existing project, pass its path to the installer. Omit `--with-popup` for
 
 ## Learn and apply a rule
 
-Use your client's Super Skill command to review a specific role-tagged JSON conversation. Start with [the synthetic example](eval/learn.json) or use [the input format](references/rules.md#review-an-authorized-input) for your own transcript. Review the proposed changes and approve a rule to make it available to a fresh chat. You can revise, disable, or withdraw it at any time. Project rules are scoped to their project, and the current task's explicit instructions take priority.
+Use the Super Skill command for your client to review a specific role-tagged JSON conversation. Start with [the synthetic example](eval/learn.json) or use [the input format](references/rules.md#review-an-authorized-input) for your own transcript. Review the proposed changes and approve a rule to make it available to a fresh chat. You can revise, disable, or withdraw it at any time. Project rules are scoped to their project, and the current task's explicit instructions take priority.
 
 ## Privacy and current limits
 

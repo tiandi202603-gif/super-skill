@@ -12,7 +12,9 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = "super-skill/"
 VERSION = "0.1.0-preview.20261215.2"
-PUBLIC_VIDEO_SHA256 = {
+PUBLIC_MEDIA_SHA256 = {
+    "media/super-skill-cover.zh-CN.png": "829473a5473aa930c3f2b522ff170015715a726892b844f5bb035f70869e8e1c",
+    "media/super-skill-cover.en.png": "7cb0944d8d0289324d58d8a8f7c78628abb5fbe1fe0e41d3cf935af3fc040c3f",
     "media/super-skill-demo.en.mp4": "d37b60ad97a0c9018e0470f78a218ead63c04793b76cfdc7bfa210d6df5a3ba5",
     "media/super-skill-demo.zh-CN.mp4": "82c9440217aad6afdbf4b43bc4e9f6dfc1d7a565b1e0b57bac0d24328a71e4c2",
 }
@@ -42,7 +44,7 @@ def files_for_release(root):
         "PROGRESS.md", "CONTRIBUTING.md", "SECURITY.md", "examples/project-activation/AGENTS.md",
         "references/catalog-commits.json", "references/playwright-trial-snapshot.json",
     )]
-    paths.extend(root / name for name in PUBLIC_VIDEO_SHA256)
+    paths.extend(root / name for name in PUBLIC_MEDIA_SHA256)
     for folder, extension in (("scripts", "*.py"), ("references", "*.md"), ("tests", "test_*.py"), ("eval", "*.py")):
         paths.extend((root / folder).glob(extension))
     paths.extend(root / "eval" / name for name in AUDITED_EVIDENCE | PUBLIC_INPUTS |
@@ -59,9 +61,9 @@ def safe_content(root, path):
         raise ValueError(f"missing file or symbolic link: {path.relative_to(root)}")
     payload = path.read_bytes()
     name = path.relative_to(root).as_posix()
-    if name in PUBLIC_VIDEO_SHA256:
-        if sha256(payload).hexdigest() != PUBLIC_VIDEO_SHA256[name]:
-            raise ValueError(f"video differs from the reviewed file: {name}")
+    if name in PUBLIC_MEDIA_SHA256:
+        if sha256(payload).hexdigest() != PUBLIC_MEDIA_SHA256[name]:
+            raise ValueError(f"media differs from the reviewed file: {name}")
         return payload
     text = payload.decode("utf-8")
     if any(pattern.search(text) for pattern in LOCAL_MARKERS):

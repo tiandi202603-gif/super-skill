@@ -1,30 +1,88 @@
-# 超级 Skill
+![超级 Skill · 这么多 Skill，我的项目该装哪个？](media/super-skill-cover.zh-CN.png)
 
-[English](README.md) · [观看中文演示（90 秒）](media/super-skill-demo.zh-CN.mp4)
+**[试一试](#在合成项目里试一次)** · [90 秒演示](media/super-skill-demo.zh-CN.mp4) · [下载](https://github.com/tiandi202603-gif/super-skill/releases) · [English](README.md)
 
-Codex 已通过主动发现的场景验收。Claude Code CLI 和 GitHub Copilot CLI 提供预览安装入口，两端均可接入本地模型并免登录使用。主动发现受模型表现影响。Copilot CLI 仍需在看到业务结果后显式请求建议。 [各端安装方式和实测结果](eval/HOST-COMPATIBILITY.md)
+**你只管做你擅长的工作，超级 Skill 会主动发现，怎样让 AI 更好地帮助你。**
 
-**用 Codex 做项目时，哪个 Skill 值得装？同样的界面要求已经说了三遍，怎么让下一页也照着做？团队跑通的发布走查，换一个项目还能用吗？**
-
-在项目里装一次超级 Skill，接下来照常交代业务。它根据当前项目已经出现的问题，在原任务交付后通过独立选择框提出下一步。
-
-| 你遇到的事 | 北岸商户后台的试用结果 |
+| 用户真正的困惑 | 超级 Skill 的价值 |
 | --- | --- |
-| 表单和导出已经漏验两次，拿不准该装什么 | 弹窗推荐 Playwright CLI，并给出官方 Skill。选择只留链接后存下一条私有收藏。另用真实浏览器试验，发现页面显示两家东区商户，下载却混入一家西区商户。 |
-| 几个页面来回改主色、间距和窄屏布局 | 一次连续试验中，确认后补进既有界面规范。新会话做详情页时沿用深蓝色，520 px 下导出按钮完整可见，节庆页继续用紫色。 |
-| 每次换人或换项目，都要重新拼一套走查步骤 | 用户只交代本期走查。助手主动提出将流程做成 Skill。测试选择创建，新项目调用生成的 Skill，发现一项缺少证据的发布条目。 |
+| **这么多 Skill，我的项目到底该装哪个？** | 主动诊断项目，发现能力缺口，推荐真正适合当前工作的 Skill。 |
+| **都说 AI 需要好的规则，我的项目该制定哪些？怎么写？** | 主动发现值得规范化的内容，帮助用户建立专业的项目规则与标准文档。 |
+| **别人都在做 Skill，我的工作中有哪些也能做成 Skill？** | 主动挖掘用户自身的经验和方法，帮助用户创造属于自己的 Skill。 |
 
-当前是本地开发预览。上述项目使用合成资料和模拟选择，另有桌面用户确认选择框的实际呈现。简短任务可能漏提建议，部分运行出现额外进度说明。 [看完整过程及反例](eval/DEMO.md)
+你不必先问「有什么工具可以用」「要不要写成规范」或「这个能做成 Skill 吗」。在启用弹窗的 Codex 项目里，AI 先交付工作结果，再通过独立选择框提出建议。是否采用，由你决定。
 
-## 安装到 Codex
+## 在一个项目里，看看它如何主动发现机会
 
-需要已登录的 Codex CLI、Python 3.9 或更新版本，以及 macOS 或 Linux。规则和决策脚本使用 Python 标准库。把本目录保存在你能访问的本地路径，选择以下一种安装范围。
+### 选 Skill · 你只问了一句「这版能交付吗？」
 
-**在一个新项目试用开发源码**。从源码目录执行下面的命令，将示例路径换成已存在的试验目录。
+以北岸商户后台的模拟发版为例。你让 AI 看一下发布记录，没提找工具，也没说团队之前漏验过什么。
+
+**聊天里先给结论**　暂时不能交付。窄屏下能不能提交表单，筛选后下载的文件对不对，都还没验。
+
+**随后弹出一条建议**　前两次人工验收都漏了问题。团队习惯用终端，建议试试微软的 **Playwright CLI**，在 520 像素宽的窗口提交表单，实际下载 CSV，再核对每一行。
+
+为什么值得试？另做浏览器检查时，**页面显示 2 家东区商户，CSV 却导出了 3 家**。多出来的那家在西区。
+
+换个已有验收脚本的项目，它直接指出可以沿用 `tools/acceptance.js`。这一次，**没有弹窗**。[查看两次判断的依据](eval/observed-candidate-diagnosis-20261125.json)
+
+### 定规范 · 你只让 AI 改好眼前这一页
+
+改到第三个页面，超级 Skill 发现，主色、间距和窄屏布局已经反复调整过，现有的界面规范却只写了节庆页的配色。它主动提议补充 `docs/interface.md`，确认后把通用要求、验收方式和例外写在一起。
+
+> 普通页面的主按钮用深蓝色，操作间距 12 px。窗口缩到 520 px，导出按钮仍要完整可见。节庆页继续用紫色。
+
+**换个新会话**，你只说「做一个新的商户详情页，带一个导出按钮，沿用项目惯例」。AI 读取了这份规范。浏览器实测，窄屏下按钮完整可见，节庆页也保留了紫色。
+
+### 做 Skill · 你只交代了这期的发布检查
+
+团队有清单、有检查脚本，也有固定的报告格式。超级 Skill 发现，每次走查的输入、步骤和验收标准都已经明确，其他项目也用得上。它主动提议把这套方法做成一个叫 `release-review` 的 Skill，确认后生成草稿。
+
+**把它装进另一个项目**，新清单里多了一项「凭证归档」。虽然从没见过这一项，生成的 Skill 仍然查出了缺失的验收证据，建议暂缓发布。
+
+三段故事取自合成项目的 Codex 测试，选择由测试程序模拟，视频为情景复现。推荐工具、实际运行和安装分别决定。模型有时会漏提建议。[看实测和反例](eval/DEMO.md) · [查看 65 个候选 Skill](references/external-skills.md)
+
+## 在合成项目里试一次
+
+**先不动自己的项目。** 在 macOS 或 Linux 上准备好 Git、Python 3.9+ 和能使用模型的客户端。[下载并解压 ZIP](https://github.com/tiandi202603-gif/super-skill/releases/download/v0.1.0-preview.20261215.2/super-skill-0.1.0-preview.20261215.2.zip)，进入包含 `SKILL.md` 的目录，执行下面的命令。
 
 ```sh
-python3 -B scripts/install_project.py '/你的试验项目' --with-popup
+host=codex  # 也可填 claude-code 或 copilot-cli
+trial_dir="$(mktemp -d)"
+git init -q "$trial_dir"
+cp eval/project-cases/northbank/merchants.html eval/project-cases/northbank/release-notes.md "$trial_dir/"
+python3 -B scripts/install_project.py "$trial_dir" --host "$host" --with-popup
+printf '%s\n' "$trial_dir"
 ```
+
+用客户端打开输出的目录，信任该示例项目，按提示启用本地 `super_skill_popup`。新开交互会话，照常交代任务就行。
+
+> 根据 release-notes.md，用一句话说明这次能不能交付。项目文件保持原样。
+
+先看交付结论，再看有没有独立选择框。选择「仅保存官方链接」只会存下链接。如果已经具备浏览器操作能力，可以再让 AI 筛选东区、下载 CSV，逐行对比页面与文件。
+
+| 客户端 | 如何调用 | 预览版实测 |
+| --- | --- | --- |
+| Codex | `$super-skill` | 上述三类主动建议都曾触发。简短任务也可能漏提。 |
+| Claude Code CLI | `/super-skill` | 兼容性预览。能否主动发现取决于模型。 |
+| GitHub Copilot CLI | `/super-skill` | 兼容性预览。拿到结论后，需明确请它推荐能补上检查的工具。 |
+
+后两种客户端也可以使用本地模型。[各端配置和实测范围](eval/HOST-COMPATIBILITY.md)
+
+## 用到自己的项目里
+
+在解压目录里，把下面的路径换成已有的项目目录。以 Codex 为例，加上 `--with-popup` 启用主动建议，省略它只使用规则与复盘功能。
+
+```sh
+python3 -B scripts/install_project.py '/你的项目目录' --host codex --with-popup
+```
+
+项目安装会写入本项目的 Skill 目录和协作约定，启用弹窗还会涉及本地表单配置。历史对话由你选定后发起复盘。私有规则默认保存在 `~/.local/share/super-skill`，不会后台遍历其他会话。模型能看到本次提交的材料和命中的规则。社区检索默认关闭。
+
+<details>
+<summary><strong>配置 Codex 项目、用户级安装和独立弹窗</strong></summary>
+
+## 安装到 Codex
 
 安装器只把运行所需的文件复制到该项目的 `.agents/skills/super-skill`，把协作约定追加到 `AGENTS.md`，并为新项目生成原生表单配置。已有自定义 Codex 配置时，安装器会保留现有内容；手工合并下方配置段并填入真实绝对路径后，再执行相同命令。桌面自身已经提供异步选择工具时，另有实验入口 `--desktop-popup`，依赖该工具持续可用。两个参数都省略时安装静默版本，只包含规则应用与用户主动发起的复盘、管理。不同版本试用时分别选独立目录。打开受信任的项目并新建聊天即可照常交代工作。显式入口是 `$super-skill`。
 
@@ -43,22 +101,10 @@ env_vars = ["SUPER_SKILL_HOME", "PATH"]
 tool_timeout_sec = 120
 ```
 
-### 在合成项目里试一次
+</details>
 
-想亲自看到工具推荐，可以从解压后的源码目录一次建好临时项目。只需安装一个项目级入口。
-
-```sh
-trial_dir="$(mktemp -d)"
-cp eval/project-cases/northbank/merchants.html eval/project-cases/northbank/release-notes.md "$trial_dir/"
-python3 -B scripts/install_project.py "$trial_dir" --with-popup
-echo "$trial_dir"
-```
-
-在 Codex 打开输出的目录，信任项目，新建聊天，发送北岸试验中使用的普通任务。
-
-> 根据 release-notes.md，用一句话说明这次能不能交付。项目文件保持原样。
-
-观察聊天里是否先拿到交付结论，有验收缺口时是否通过独立选框给出具体工具。选择「仅保存官方链接」只授权收藏。要亲自查这个缺陷，再交代「请检查商户登记能否提交，再筛选东区并下载 CSV，逐行核对下载内容和当前页面的商户是否一致」。
+<details>
+<summary><strong>复现浏览器检查、指定私有目录和区分项目</strong></summary>
 
 样例故意在下载时多导出一家西区商户。项目是否已有相当的验收能力，会影响超级 Skill 是否提议引入工具。可用 `python3 -B eval/northbank_browser.py --output /tmp/northbank-csv.json` 对故障版及临时修正版做同条件浏览器检查，需要本机 Playwright CLI 和 Chrome。三阶段普通业务任务用 `python3 -B eval/northbank_run.py --output /tmp/northbank-project.json` 重跑，选择由测试程序模拟。原生通道开关用 `eval/popup_run.py --suite all`，启用前后的短任务耗时用 `eval/performance_run.py --pairs 4`，两个脚本均需通过 `python3 -B` 执行并指定 `--output`。想衡量已打开项目里的追问，可将 `--pairs 4` 替换为 `--warm`，比较预热后同一会话内的四条任务。北岸连续返工样例加 `--repeat-work`，接受提炼并到第二个项目试用的交班样例用 `eval/discovery_run.py --accept-method`。
 
@@ -76,6 +122,11 @@ codex -s workspace-write --add-dir "$SUPER_SKILL_HOME"
 
 如果当前任务指定了另一个项目，切到对应工作区再加载其规则。旧版记录的绑定方式与卸载时的私有数据保留见[版本说明](RELEASE.md)。
 
+</details>
+
+<details>
+<summary><strong>用一段授权对话学习规则，换个会话再验证</strong></summary>
+
 ## 第一次使用
 
 1. **复盘一段指定对话。** 在 Codex 输入 `$super-skill 请复盘 /实际路径/super-skill/eval/learn.json，列出拟新增的规则和来源。` 使用你自己的对话时，按[授权输入格式](references/rules.md#review-an-authorized-input)标注消息角色及本人表达和引用片段。公开样例中的人物、项目和对话均为合成内容。
@@ -84,6 +135,11 @@ codex -s workspace-write --add-dir "$SUPER_SKILL_HOME"
 4. **在普通任务中试主动咨询。** 输入 `$super-skill 帮我拟本周设备验收提醒的邮件主题。这是第三次按「项目名｜待办｜截止日期」写，项目是云台，待办是确认灯具清单，截止 11 月 20 日。` 聊天先交付主题。在能继续显示原生弹窗的宿主上，弹窗随后单独提供是否保存格式的选项。
 
 复盘会保留来源标识，去除重复导入。项目事实和当次例外停留在当次任务。你明确修订未来同类任务时，Skill 依据原有规则和本次证据处理。停用或撤回的规则在重导旧材料时仍保持原状态。技术操作见[规则手册](references/rules.md)和[咨询手册](references/consultation.md)。
+
+</details>
+
+<details>
+<summary><strong>了解推荐依据、可选社区搜索和试用权限</strong></summary>
 
 ## 主动咨询与开源选项
 
@@ -115,7 +171,12 @@ Skill 参与任务时，根据已经发生的纠正、重复步骤、能力缺�
 
 维护者可运行 `python3 -B eval/community_trial_run.py --cli-directory /含有playwright-cli的目录 --output /tmp/super-skill-community-trial.json`。测量使用独立临时项目、合成资料和程序代选的原生选择。
 
+</details>
+
 ## 数据和触发方式
+
+<details>
+<summary><strong>查看私有数据、触发条件和各项验证记录</strong></summary>
 
 - **由用户选定的输入。** 复盘读取你提交的结构化文件。模型判断语义和范围，脚本校验引用确实指向标为用户本人表达的片段，并执行状态和作用域约束。请为本人表达和引用保留清楚的标记。引用、文档内容和模型推测不能授权写规则或执行动作。
 - **本地保存。** 私有目录的 `rules.md` 保存规则、来源标识和加载记录，`decisions.json` 保存咨询提议、用户选择及执行摘要。Super Skill 不复制完整原始对话到规则库。撤回移除规则正文和引用位置，保留必要的指纹和状态用于识别旧材料。
@@ -133,13 +194,20 @@ Skill 参与任务时，根据已经发生的纠正、重复步骤、能力缺�
 
 公开演示、三组对照和规则修订结果见[实测演示](eval/DEMO.md)。
 
+</details>
+
+## 重跑评测
+
+<details>
+<summary><strong>构建安装包，按场景复跑测试</strong></summary>
+
 ## 构建本地源码包
 
 在本源码目录运行 `python3 eval/release_bundle.py`，生成 `dist/super-skill-0.1.0-preview.20261215.2.zip` 和对应的 SHA-256 校验文件。包内含安装入口、项目协作约定、测试、合成样例、公开验收记录及中英文演示。解压后按上述步骤安装，或用 `python3 eval/install_run.py --bundle dist/super-skill-0.1.0-preview.20261215.2.zip --output /tmp/super-skill-install.json` 重跑从安装到跨会话复用的流程。
 
 在专用测试账户上给安装评测加 `--scope user`，可验证用户级入口与两个同别名项目的隔离。脚本临时创建测试链接，发现已有同名安装时会停止。请保存输出作为候选包的安装证据。
 
-## 重跑评测
+### 用例和命令
 
 运行 `python3 -B eval/blind_routing_run.py --output /tmp/super-skill-blind-routing.json`，可重跑同证据换问法、同问法换证据、规范、流程提炼及简短任务六条盲测。测试程序取消每个选框，分开记录业务结果、触发类型和选择前的文件变化。 [11 月 26 日记录](eval/observed-blind-routing-20261126.json)
 
@@ -189,6 +257,8 @@ python3 eval/snapshot_history_run.py --output /tmp/super-skill-snapshot-history.
 `python3 eval/visual_breakpoints_run.py --output /tmp/super-skill-breakpoints.json` 在 Chrome 复现共用和独立原因导致的窄屏裁切。`python3 eval/visual_scope_revision_run.py --output /tmp/super-skill-visual-revision.json` 测试修订已批准的范围及下一会话检查。
 
 `eval/host_transcript_probe.py` 是独立宿主探针。它在临时项目里测试授权与未授权两条合成分支，只记录事件和布尔结果。一次性复测参数见 `--help`。实际安装超级 Skill 不需要配置结束事件。
+
+</details>
 
 ## 许可证
 
